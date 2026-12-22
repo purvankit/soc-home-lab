@@ -1,0 +1,54 @@
+L1 gate: Wazuh 4.14.12 survives 'docker compose down' + 'docker compose up -d' with data intact
+
+== BEFORE compose down (2026-12-22 18:41:28)
+-- indices
+wazuh-alerts-4.x-2026.12.22                             186
+wazuh-monitoring-2026.52w                                 0
+wazuh-states-inventory-browser-extensions-wazuh.manager   0
+wazuh-states-inventory-groups-wazuh.manager               0
+wazuh-states-inventory-hardware-wazuh.manager             0
+wazuh-states-inventory-hotfixes-wazuh.manager             0
+wazuh-states-inventory-interfaces-wazuh.manager           0
+wazuh-states-inventory-networks-wazuh.manager             0
+wazuh-states-inventory-packages-wazuh.manager             0
+wazuh-states-inventory-ports-wazuh.manager                0
+wazuh-states-inventory-processes-wazuh.manager            0
+wazuh-states-inventory-protocols-wazuh.manager            0
+wazuh-states-inventory-services-wazuh.manager             0
+wazuh-states-inventory-system-wazuh.manager               0
+wazuh-states-inventory-users-wazuh.manager                0
+wazuh-states-vulnerabilities-wazuh.manager                0
+wazuh-statistics-2026.52w                                 2
+-- oldest alert
+1GnfnaIBlYg69Yw6Xo3t {'rule': {'description': 'CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Ensure mounting of squashfs filesystems is disabled.', 'id': '19009'}, 'timestamp': '2026-12-22T13:09:47.290+0000'}
+-- manager client.keys / ossec.conf hash
+2814b0a0ba3a7a2fb2cd3b0791c1c46e  /var/ossec/etc/ossec.conf
+d41d8cd98f00b204e9800998ecf8427e  /var/ossec/etc/client.keys
+
+== AFTER compose down + up (2026-12-22 18:42:24)
+-- indices
+wazuh-alerts-4.x-2026.12.22                             187
+wazuh-monitoring-2026.52w                                 0
+wazuh-states-inventory-browser-extensions-wazuh.manager   0
+wazuh-states-inventory-groups-wazuh.manager               0
+wazuh-states-inventory-hardware-wazuh.manager             0
+wazuh-states-inventory-hotfixes-wazuh.manager             0
+wazuh-states-inventory-interfaces-wazuh.manager           0
+wazuh-states-inventory-networks-wazuh.manager             0
+wazuh-states-inventory-packages-wazuh.manager             0
+wazuh-states-inventory-ports-wazuh.manager                0
+wazuh-states-inventory-processes-wazuh.manager            0
+wazuh-states-inventory-protocols-wazuh.manager            0
+wazuh-states-inventory-services-wazuh.manager             0
+wazuh-states-inventory-system-wazuh.manager               0
+wazuh-states-inventory-users-wazuh.manager                0
+wazuh-states-vulnerabilities-wazuh.manager                0
+wazuh-statistics-2026.52w                                 2
+-- oldest alert
+1GnfnaIBlYg69Yw6Xo3t {'rule': {'description': 'CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Ensure mounting of squashfs filesystems is disabled.', 'id': '19009'}, 'timestamp': '2026-12-22T13:09:47.290+0000'}
+-- manager client.keys / ossec.conf hash
+2814b0a0ba3a7a2fb2cd3b0791c1c46e  /var/ossec/etc/ossec.conf
+d41d8cd98f00b204e9800998ecf8427e  /var/ossec/etc/client.keys
+-- dashboard login (new password): 200
+
+Result: same oldest alert ID before and after, alert count 186 -> 187 (new startup alert), ossec.conf unchanged, admin login works with the changed password.

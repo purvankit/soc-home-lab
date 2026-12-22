@@ -17,16 +17,19 @@
 | DC01 | 10.10.10.10 | Domain controller, `lab.local`, AD DS + DNS | itself (forwarders for internet names) |
 | WS01 | 10.10.10.20 | Domain workstation | 10.10.10.10 |
 | KALI | 10.10.10.66 | Attacker | 10.10.10.10 |
-| Wazuh | via the Windows host | SIEM manager, indexer, dashboard | – |
+| Wazuh | 10.10.10.1 (gateway → host loopback) | SIEM manager, indexer, dashboard | – |
 
-Wazuh agents on DC01 and WS01 reach the manager through the Windows host on **TCP 1514 (events)** and **1515 (enrolment)**. The Windows Firewall opens these ports for LabNet only. If the NAT network can't reach the host, a host-only adapter is added for agent traffic (decided in L1).
+Wazuh agents on DC01 and WS01 reach the manager at **10.10.10.1** on **TCP 1514 (events)** and **1515 (enrolment)**. In VirtualBox 7.2, connections to the LabNet gateway address reach the Windows host's `127.0.0.1`, and all Wazuh ports are published on `127.0.0.1` only. LabNet's configured loopback mapping (`127.0.0.1=2`) does **not** work: 10.10.10.2 doesn't even answer ARP (tested from KALI in L1). As a result:
+- the manager address doesn't change when the laptop moves between Wi-Fi networks;
+- no Wazuh port (dashboard 443, indexer 9200, API 55000, agents 1514/1515) can be reached from the Wi-Fi or any other outside network, so no Windows Firewall rule is needed (decided in L1).
+- **Side effect:** every LabNet VM, KALI included, can reach *any* service listening on the host's `127.0.0.1` through 10.10.10.1. The Wazuh services are protected by changed passwords. The host (10.10.10.1) is **out of scope** for attacks (see rules of engagement).
 
 ## Machines and sizing
 The four machines are never all running at once: the RAM caps below add up to the full 16 GB.
 
 | Machine | Software | RAM | Disk (max) | Runs when |
 |---|---|---|---|---|
-| SIEM | Wazuh (Docker on WSL 2), indexer heap 1–2 GB | 6 GB (`.wslconfig`) | ~50 GB | always, during lab work |
+| SIEM | Wazuh 4.14.12 single-node (Docker on WSL 2), indexer heap 1 GB | 6 GB (`.wslconfig`) | ~50 GB | always, during lab work |
 | DC01 | Windows Server 2025 Evaluation, Server Core | 2 GB | ~30 GB | always |
 | WS01 | Windows 11 Enterprise Evaluation | 3 GB (2.5 GB if tight) | ~40 GB | always (off for DC-only attacks if needed) |
 | KALI | Kali Linux 2026.3, no heavy desktop apps | 2 GB | ~20 GB | attack sessions only |
@@ -40,7 +43,7 @@ The four machines are never all running at once: the RAM caps below add up to th
 - GPO **Lab Audit Policy**: advanced auditing of logon, account management, security group management, process creation (with command line) and Kerberos service tickets, plus PowerShell script-block logging.
 
 ## Rules of engagement
-1. Attacks run **only inside LabNet**, against DC01 and WS01. No scanning or attacking of the home network, the college network or anything on the internet.
+1. Attacks run **only inside LabNet**, against DC01 and WS01. No scanning or attacking of the home network, the college network, anything on the internet, or the gateway 10.10.10.1 (it leads to the host's own services).
 2. **No host shared folders or drag-and-drop on lab VMs.** The attacker VM must not be able to reach host files. The shared clipboard is allowed, so commands can be pasted in.
 3. Lab VMs never use real accounts or real passwords.
 4. Take a clean snapshot before attack sessions and revert to it afterwards.
