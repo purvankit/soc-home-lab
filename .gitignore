@@ -1,0 +1,18 @@
+*.pem
+*.key
+.env
+*secret*
+*password*
+*.vdi
+*.ova
+# VM and disk images never belong in the repo
+VMs/
+*.vbox
+*.vbox-prev
+*.sav
+*.iso
+*.vhdx
+*.vmdk
+*.nvram
+# Wazuh certificates
+**/wazuh_indexer_ssl_certs/
