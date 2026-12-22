@@ -1,0 +1,12 @@
+L1 gate: Wazuh 4.14.12 container memory, docker stats every 60 s for 30 min
+Window: 2026-12-22 18:44:29 -> 19:14:38 (30 samples), WSL 2 cap 6 GB (Docker MemTotal 5.785 GiB)
+Raw data: docker-stats-30min.csv
+
+container                        min       avg       max   (MiB)
+wazuh.dashboard                191.8     210.3     228.8
+wazuh.indexer                 1522.7    1573.6    1595.4   (heap -Xms1g -Xmx1g)
+wazuh.manager                  361.2     395.4     476.7
+TOTAL                         2143.8    2179.3    2299.4   = 2.25 GiB peak, 39% of the cap
+
+Result: inside the 6 GB cap for the full 30 minutes.
+Caveat: no agents were enrolled yet (idle stack). Re-measure in L3 with DC01 + WS01 sending events.
