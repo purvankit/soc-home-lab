@@ -1,3 +1,3 @@
-# SOC home lab: cap the WSL 2 VM (Docker Desktop + Wazuh) at 6 GB
+# SOC home lab: cap the WSL 2 VM (Docker Desktop + Wazuh) at 4 GB
 [wsl2]
-memory=6GB
+memory=4GB

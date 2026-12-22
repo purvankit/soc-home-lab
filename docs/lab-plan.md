@@ -25,22 +25,24 @@ Wazuh agents on DC01 and WS01 reach the manager at **10.10.10.1** on **TCP 1514 
 - **Side effect:** every LabNet VM, KALI included, can reach *any* service listening on the host's `127.0.0.1` through 10.10.10.1. The Wazuh services are protected by changed passwords. The host (10.10.10.1) is **out of scope** for attacks (see rules of engagement).
 
 ## Machines and sizing
-The four machines are never all running at once: the RAM caps below add up to the full 16 GB.
+The four machines are never all running at once: with the measured host use, the RAM below adds up to 17 GB. Wazuh, DC01 and WS01 together need up to 15 GB, so close other apps first.
 
 | Machine | Software | RAM | Disk (max) | Runs when |
 |---|---|---|---|---|
-| SIEM | Wazuh 4.14.12 single-node (Docker on WSL 2), indexer heap 1 GB | 6 GB (`.wslconfig`) | ~50 GB | always, during lab work |
+| SIEM | Wazuh 4.14.12 single-node (Docker on WSL 2), indexer heap 1 GB | 4 GB (`.wslconfig`) | ~50 GB | always, during lab work |
 | DC01 | Windows Server 2025 Evaluation, Server Core | 2 GB | ~30 GB | always |
-| WS01 | Windows 11 Enterprise Evaluation | 3 GB (2.5 GB if tight) | ~40 GB | always (off for DC-only attacks if needed) |
+| WS01 | Windows 11 Enterprise Evaluation | 2.5 GB (was 3 GB until L3) | ~40 GB | always (off for DC-only attacks if needed) |
 | KALI | Kali Linux 2026.3, no heavy desktop apps | 2 GB | ~20 GB | attack sessions only |
-| Windows host | Docker Desktop, VirtualBox, browser | ~3 GB | – | – |
+| Windows host | Windows and background services, measured idle after a restart | 6.5 GB | – | – |
 
 ## Domain (built in L2)
-- Domain `lab.local` on DC01.
-- 5 users; one has a deliberately weak password for the password-spray test.
-- Groups `IT` and `Finance`; an extra domain admin `adm.it`.
-- Service account `svc-sql` with an SPN (Kerberoasting target).
-- GPO **Lab Audit Policy**: advanced auditing of logon, account management, security group management, process creation (with command line) and Kerberos service tickets, plus PowerShell script-block logging.
+- Domain `lab.local` (NetBIOS `LAB`) on DC01, Windows Server 2025 Standard Evaluation (Server Core).
+- OUs: `Lab Users`, `Lab Groups`, `Lab Servers`, `Lab Workstations` (WS01 joins here).
+- 5 users: `alice.it`, `bob.it` (group `IT`); `carol.fin`, `dave.fin`, `erin.fin` (group `Finance`). `erin.fin` has a deliberately weak password for the password-spray test.
+- Extra domain admin `adm.it`.
+- Service account `svc-sql` with SPN `MSSQLSvc/dc01.lab.local:1433` and a weak password (Kerberoasting target).
+- GPO **Lab Audit Policy**, linked to the domain root and the Domain Controllers OU (link order 1). It sets advanced auditing for credential validation, Kerberos authentication and service tickets, user account and security group management, process creation, logon/logoff, account lockout and special logon. It also includes the command line in process-creation events (4688) and turns on PowerShell script-block logging (4104).
+- Built with `scripts/l2-*.ps1`. They reach the VMs on a read-only VirtualBox virtual CD (`.viso`), not a shared folder. Passwords live only in a local file outside this repo.
 
 ## Rules of engagement
 1. Attacks run **only inside LabNet**, against DC01 and WS01. No scanning or attacking of the home network, the college network, anything on the internet, or the gateway 10.10.10.1 (it leads to the host's own services).

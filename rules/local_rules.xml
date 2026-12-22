@@ -1,0 +1,20 @@
+<!-- SOC home lab: custom Wazuh rules (IDs 100000 and up). -->
+
+<!-- L3: telemetry visibility. The built-in base rules for these events have
+     level 0, so Wazuh does not store them. Level 3 makes them searchable.
+     They are not detections. More specific rules with a higher level win. -->
+<group name="lab,telemetry,windows,">
+
+  <rule id="100010" level="3">
+    <if_sid>91802</if_sid>
+    <options>no_full_log</options>
+    <description>Lab telemetry: PowerShell script block logged (4104) on $(win.system.computer)</description>
+  </rule>
+
+  <rule id="100011" level="3">
+    <if_sid>61603</if_sid>
+    <options>no_full_log</options>
+    <description>Lab telemetry: process created (Sysmon 1): $(win.eventdata.image)</description>
+  </rule>
+
+</group>

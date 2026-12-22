@@ -3,10 +3,10 @@
 Wazuh **4.14.12** single-node, from the official [`wazuh-docker`](https://github.com/wazuh/wazuh-docker) repo (tag `v4.14.12`), running in Docker Desktop on WSL 2.
 
 ## Why 4.14.12 and not 5.0
-5.0.0 came out on 2026-12-15. Its docs ask for 8 GB of RAM and its indexer heap defaults to 2 GB. The 4.14 line asks for 6 GB, defaults the heap to 1 GB, and fits the lab's 6 GB WSL cap.
+5.0.0 came out on 2026-12-15. Its docs ask for 8 GB of RAM and its indexer heap defaults to 2 GB. The 4.14 line asks for 6 GB, defaults the heap to 1 GB, and ran in a 2.25 GiB peak in the L1 test. The WSL cap was 6 GB in L1 and is 4 GB from L3.
 
 ## Steps
-1. `.wslconfig` caps the WSL 2 VM at 6 GB (copy in [`.wslconfig`](.wslconfig)), followed by `wsl --shutdown`. Docker then reports `MemTotal` ≈ 5.8 GiB.
+1. `.wslconfig` caps the WSL 2 VM at 4 GB (copy in [`.wslconfig`](.wslconfig)), followed by `wsl --shutdown`. The cap was 6 GB in L1 (`MemTotal` ≈ 5.8 GiB). It was lowered before L3 because the host uses 6.5 GB when idle.
 2. The repo is cloned outside this repository, because it holds certificates and passwords:
    `git clone --depth 1 --branch v4.14.12 https://github.com/wazuh/wazuh-docker.git`
 3. Certificates: `docker compose -f generate-indexer-certs.yml run --rm generator`

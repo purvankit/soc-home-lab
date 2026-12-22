@@ -1,0 +1,20 @@
+L3 gate, 2026-12-22 (UTC). Script: scripts/l3-test-events.ps1. Records: gate-events.json
+Delay = event time in Windows until the first successful search in the Wazuh indexer (checked every 3 s).
+Clock difference between WS01 and the server: up to approx. 2 s.
+
+DC01 | 4625 failed logon | event 2026-12-22T18:09:11.980644+00:00 | searchable within 15.9 s | rule 60122 level 5
+DC01 | Sysmon 1 whoami | event 2026-12-22T18:09:12.041201+00:00 | searchable within 15.9 s | rule 100011 level 3
+DC01 | 4104 script block | event 2026-12-22T18:09:13.292198+00:00 | searchable within 14.7 s | rule 100010 level 3
+WS01 | 4625 failed logon | event 2026-12-22T18:09:47.081030+00:00 | searchable within 8.3 s | rule 60122 level 5
+WS01 | Sysmon 1 whoami | event 2026-12-22T18:09:47.203541+00:00 | searchable within 8.2 s | rule 100011 level 3
+WS01 | 4104 script block | event 2026-12-22T18:09:52.828781+00:00 | searchable within 8.6 s | rule 100010 level 3
+
+Agents:
+   ID: 000, Name: wazuh.manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: DC01, IP: any, Active
+   ID: 002, Name: WS01, IP: any, Active
+
+Container memory (one sample, both agents connected, WSL 2 limit 4 GB):
+single-node-wazuh.manager-1 755.5MiB / 3.822GiB
+single-node-wazuh.dashboard-1 165.4MiB / 3.822GiB
+single-node-wazuh.indexer-1 1.106GiB / 3.822GiB

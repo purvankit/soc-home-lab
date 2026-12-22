@@ -1,0 +1,160 @@
+[
+  {
+    "gate_event": "4625 failed logon",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "001",
+      "name": "DC01",
+      "ip": "10.10.10.10"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:13.232+0000",
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password"
+    },
+    "system": {
+      "eventID": "4625",
+      "channel": "Security",
+      "computer": "DC01.lab.local",
+      "systemTime": "2026-12-22T18:09:11.9806441Z"
+    },
+    "eventdata": {
+      "targetUserName": "l3-no-such-user",
+      "logonType": "3",
+      "status": "0xc000006d",
+      "subStatus": "0xc0000064"
+    }
+  },
+  {
+    "gate_event": "Sysmon 1 whoami",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "001",
+      "name": "DC01",
+      "ip": "10.10.10.10"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:13.081+0000",
+    "rule": {
+      "id": "100011",
+      "level": 3,
+      "description": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\whoami.exe"
+    },
+    "system": {
+      "eventID": "1",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "computer": "DC01.lab.local",
+      "systemTime": "2026-12-22T18:09:12.0412015Z"
+    },
+    "eventdata": {
+      "image": "C:\\\\Windows\\\\System32\\\\whoami.exe",
+      "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\whoami.exe\\\" /all",
+      "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+      "user": "LAB\\\\Administrator"
+    }
+  },
+  {
+    "gate_event": "4104 script block",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "001",
+      "name": "DC01",
+      "ip": "10.10.10.10"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:14.633+0000",
+    "rule": {
+      "id": "100010",
+      "level": 3,
+      "description": "Lab telemetry: PowerShell script block logged (4104) on DC01.lab.local"
+    },
+    "system": {
+      "eventID": "4104",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "computer": "DC01.lab.local",
+      "systemTime": "2026-12-22T18:09:13.2921980Z"
+    },
+    "eventdata": {
+      "scriptBlockText": "Write-Output 'L3TEST-DC01-233911'",
+      "scriptBlockId": "1e0f8138-0217-429a-ad84-2a68cf8cb118"
+    }
+  },
+  {
+    "gate_event": "4625 failed logon",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "002",
+      "name": "WS01",
+      "ip": "10.10.10.20"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:48.779+0000",
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password"
+    },
+    "system": {
+      "eventID": "4625",
+      "channel": "Security",
+      "computer": "WS01.lab.local",
+      "systemTime": "2026-12-22T18:09:47.0810307Z"
+    },
+    "eventdata": {
+      "targetUserName": "l3-no-such-user",
+      "logonType": "3",
+      "status": "0xc000006d",
+      "subStatus": "0xc0000064"
+    }
+  },
+  {
+    "gate_event": "Sysmon 1 whoami",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "002",
+      "name": "WS01",
+      "ip": "10.10.10.20"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:48.496+0000",
+    "rule": {
+      "id": "100011",
+      "level": 3,
+      "description": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\whoami.exe"
+    },
+    "system": {
+      "eventID": "1",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "computer": "WS01.lab.local",
+      "systemTime": "2026-12-22T18:09:47.2035415Z"
+    },
+    "eventdata": {
+      "image": "C:\\\\Windows\\\\System32\\\\whoami.exe",
+      "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\whoami.exe\\\" /all",
+      "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+      "user": "LAB\\\\adm.it"
+    }
+  },
+  {
+    "gate_event": "4104 script block",
+    "index": "wazuh-alerts-4.x-2026.12.22",
+    "agent": {
+      "id": "002",
+      "name": "WS01",
+      "ip": "10.10.10.20"
+    },
+    "wazuh_timestamp": "2026-12-22T18:09:52.659+0000",
+    "rule": {
+      "id": "100010",
+      "level": 3,
+      "description": "Lab telemetry: PowerShell script block logged (4104) on WS01.lab.local"
+    },
+    "system": {
+      "eventID": "4104",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "computer": "WS01.lab.local",
+      "systemTime": "2026-12-22T18:09:52.8287817Z"
+    },
+    "eventdata": {
+      "scriptBlockText": "Write-Output 'L3TEST-WS01-233941'",
+      "scriptBlockId": "daef4d8c-b616-4925-8e3a-ea60adf57948"
+    }
+  }
+]

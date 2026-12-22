@@ -1,0 +1,11 @@
+L3: Wazuh 4.14.12 container memory with 2 agents connected (DC01, WS01), docker stats every 60 s
+Window: 2026-12-22 23:40:36 -> 00:09:21 (30 complete samples of 30), WSL 2 cap 4 GB (Docker MemTotal 3.822 GiB)
+Raw data: docker-stats-30min.csv
+
+container                           min      avg      max   (MiB)
+single-node-wazuh.dashboard-1     165.4    214.0    226.7
+single-node-wazuh.indexer-1      1131.5   1192.7   1201.2
+single-node-wazuh.manager-1       523.8    609.3    752.5
+TOTAL                            1932.4   2016.1   2142.9   = 2.09 GiB peak, 55% of MemTotal
+
+Note: light use (test events and normal background activity). No attacks ran.

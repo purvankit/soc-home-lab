@@ -1,6 +1,6 @@
 # SOC Home Lab
 
-> **Work in progress.** Currently at milestone **L0** (plan, host prep, repo).
+> **Work in progress.** Milestones L0 to L3 are passed. Next: **L4** (attack simulation). Details: [`logs.md`](logs.md).
 
 A small company network built at home, attacked on purpose and monitored the way an entry-level SOC analyst would do it. The lab is a Windows Active Directory domain with Sysmon and advanced audit logging, a Kali attacker, and a **Wazuh SIEM**. On top of it come custom detections mapped to **MITRE ATT&CK** (Wazuh rules plus Sigma), written incident reports following the NIST incident-handling phases, and an automated response. AWS CloudTrail and IIoT alert logs are added as cloud log sources.
 
@@ -11,10 +11,10 @@ Each milestone ends with a **gate**: checks proven by a screenshot, a query or a
 
 | # | Milestone | Status |
 |---|---|---|
-| L0 | Plan, host prep, repo | in progress |
-| L1 | Wazuh SIEM running | not started |
-| L2 | Active Directory domain (`lab.local`) | not started |
-| L3 | Telemetry (Wazuh agents, Sysmon, audit policy) | not started |
+| L0 | Plan, host prep, repo | passed 2026-12-22 |
+| L1 | Wazuh SIEM running | passed 2026-12-22 |
+| L2 | Active Directory domain (`lab.local`) | passed 2026-12-22 |
+| L3 | Telemetry (Wazuh agents, Sysmon, audit policy) | passed 2026-12-23 |
 | L4 | Attack simulation (8 scenarios) | not started |
 | L5 | Detection engineering (≥ 8 custom rules + Sigma) | not started |
 | L6 | Incident response (3 reports, 1 active response) | not started |
