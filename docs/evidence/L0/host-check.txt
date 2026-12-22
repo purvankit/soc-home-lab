@@ -1,0 +1,46 @@
+﻿SOC home lab: host check
+Taken: 2026-12-22 18:18 (local time)
+
+== Memory and CPU
+RAM total: 15.9 GB   free now: 2.7 GB
+CPU: AMD Ryzen 7 5800H with Radeon Graphics (16 logical processors)
+
+== Disk (fixed drives)
+C:  size   445.7 GB   free    39.8 GB
+D:  size     2.1 GB   free     2.0 GB
+E:  size   931.5 GB   free   128.8 GB
+
+== VirtualBox
+Version: 7.2.4r170995
+
+== NAT network 'LabNet'
+Name:         LabNet
+Enabled:      Yes
+Network:      10.10.10.0/24
+Gateway:      10.10.10.1
+DHCP Server:  No
+IPv6:         No
+Port forwards into LabNet: none
+
+== Lab VMs
+DC01
+  state poweroff | RAM 2048 MB | CPUs 2 | NIC1 natnetwork LabNet
+  config: E:\soc-lab-vms\VMs\DC01\DC01.vbox
+  host shared folders visible: 0 | clipboard: bidirectional | drag-and-drop: disabled
+  snapshots: domain-ready
+WS01
+  state poweroff | RAM 3072 MB | CPUs 2 | NIC1 natnetwork LabNet
+  config: E:\soc-lab-vms\VMs\WS01\WS01.vbox
+  host shared folders visible: 0 | clipboard: disabled | drag-and-drop: disabled
+  snapshots: none
+kali-linux-2026.3-virtualbox-amd64
+  state poweroff | RAM 2048 MB | CPUs 2 | NIC1 natnetwork LabNet
+  config: E:\soc-lab-vms\VMs\kali-linux-2026.3-virtualbox-amd64\kali-linux-2026.3-virtualbox-amd64.vbox
+  host shared folders visible: 0 | clipboard: bidirectional | drag-and-drop: disabled
+  snapshots: none
+
+== WSL distros and data location
+docker-desktop -> E:\docker-data\DockerDesktopWSL\main
+Ubuntu-24.04 -> C:\Users\Purvankit\AppData\Local\wsl\{b6d93e00-f439-4394-8d74-c0029876abb1}
+Docker data disk: E:\docker-data\DockerDesktopWSL\disk\docker_data.vhdx (16.2 GB)
+.wslconfig: not present
