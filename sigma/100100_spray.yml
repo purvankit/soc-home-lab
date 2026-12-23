@@ -1,0 +1,41 @@
+# Scenario 1 - Password spray (T1110.003)
+# Wazuh equivalent: rule 100100 in rules/local_rules.xml
+# Sigma correlation: 3+ distinct users fail to log on from one source IP in 5 min.
+title: Windows failed logon (4625)
+name: windows_failed_logon_4625
+id: ffce40d7-c671-4e5d-bea4-c4d5486d2cda
+status: experimental
+description: A Windows account failed to authenticate.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: low
+---
+title: Password spray - multiple users failed from one source
+id: 2d021efb-02c0-4110-80f9-b88cdf270f26
+status: experimental
+description: >
+  Three or more distinct accounts fail to authenticate (Event 4625) from a single
+  source IP within five minutes. This is the password-spray pattern (many users tried
+  once), as opposed to a single-account brute force. Threshold tuned for a small lab.
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+author: soc-home-lab
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+correlation:
+  type: value_count
+  rules:
+    - windows_failed_logon_4625
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 3
+    field: TargetUserName
+level: high

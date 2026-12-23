@@ -1,0 +1,106 @@
+// Scenarios 1 & 2 - custom detection rules firing (live test, detection-first).
+// Rule 100100 = password spray (T1110.003); rule 100101 = spray succeeded (T1110/T1078).
+// Live test 2026-12-23: spray from KALI 10.10.10.66, then erin.fin logon.
+// Initial run fired 100101 on ANONYMOUS LOGON (NetExec null-session probe) -> tuned the
+//   rule to exclude ANONYMOUS LOGON and machine accounts (name ends in $). Retest below:
+//   100100 fires on the spray; 100101 fires only on erin.fin, not the anonymous probe.
+// Wazuh query: rule.id:(100100 OR 100101)
+
+{
+  "total": {
+    "value": 3,
+    "relation": "eq"
+  },
+  "max_score": null,
+  "hits": [
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "sebpoqIBeFYI86s7bwke",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T12:38:54.984Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "carol.fin",
+              "ipAddress": "10.10.10.66"
+            }
+          }
+        },
+        "rule": {
+          "level": 10,
+          "description": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+          "mitre": {
+            "id": [
+              "T1110.003"
+            ]
+          },
+          "id": "100100"
+        }
+      },
+      "sort": [
+        1798029534984
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "tebpoqIBeFYI86s7fgnA",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T12:38:58.679Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "erin.fin",
+              "ipAddress": "10.10.10.66"
+            }
+          }
+        },
+        "rule": {
+          "level": 12,
+          "description": "Password spray SUCCEEDED: logon success for erin.fin from spraying source 10.10.10.66 [T1110/T1078]",
+          "mitre": {
+            "id": [
+              "T1110",
+              "T1078"
+            ]
+          },
+          "id": "100101"
+        }
+      },
+      "sort": [
+        1798029538679
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "uebpoqIBeFYI86s7xAlo",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T12:39:13.106Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "erin.fin",
+              "ipAddress": "10.10.10.66"
+            }
+          }
+        },
+        "rule": {
+          "level": 12,
+          "description": "Password spray SUCCEEDED: logon success for erin.fin from spraying source 10.10.10.66 [T1110/T1078]",
+          "mitre": {
+            "id": [
+              "T1110",
+              "T1078"
+            ]
+          },
+          "id": "100101"
+        }
+      },
+      "sort": [
+        1798029553106
+      ]
+    }
+  ]
+}

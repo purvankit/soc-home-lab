@@ -42,8 +42,10 @@ its post-auth SMB session cleanup on a slow VM, not an auth failure; the 4625/47
 events confirm the attempts reached the DC. Authentication was **NTLM** (4625/4776),
 not Kerberos pre-auth (4771), as the notes anticipated.
 
-- **Detection (deliverables):** Wazuh rule (ID ≥ 100000, T1110.003) — 5+ distinct
-  users fail (4625/4776) from one source in 5 minutes; Sigma copy; coverage row.
+- **Detection:** rule **100100** (level 10, T1110.003) — 3+ distinct users fail
+  (4625) from one source in 5 min (`same_field` ipAddress, `different_field`
+  targetUserName). Fired on the live spray from 10.10.10.66 (2026-12-23). Evidence:
+  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100100_spray.yml`; coverage row done; 2-hour baseline pending.
 
 ## Scenario 2 — Spray succeeds (T1078, T1110)
 
@@ -70,8 +72,12 @@ then a 4624 type-3 NTLM **success for `erin.fin` at 09:27:36** (rule 92652, leve
 (`Null Auth:True`). This is the basis for the correlation rule, the active response
 (Wazuh blocks KALI), and IR-001.
 
-- **Detection (deliverables):** correlation rule (ID ≥ 100000, T1078/T1110) — failed
-  logons then a success from the same source; triggers the active response; Sigma; row.
+- **Detection:** rule **100101** (level 12, T1078/T1110) — a successful remote logon
+  (92652/4624) from a source that tripped 100100 within 5 min; triggers the L6 active
+  response. **Tuning:** excludes ANONYMOUS LOGON and machine accounts — NetExec's
+  null-session probe first fired a false positive on ANONYMOUS LOGON; after tuning it
+  fires only on the real user (fired on `erin.fin`, 2026-12-23). Evidence:
+  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100101_spray_succeeded.yml`; coverage row done; 2-hour baseline pending.
 
 ## Scenario 3 — Kerberoasting `svc-sql` (T1558.003)
 

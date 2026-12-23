@@ -1,0 +1,62 @@
+# Scenario 2 - Spray succeeded (T1110, T1078)
+# Wazuh equivalent: rule 100101 in rules/local_rules.xml
+# Temporal correlation: failed logons then a success from the same source IP in 5 min.
+# The success rule excludes ANONYMOUS LOGON and machine accounts (tool null-session probe).
+title: Windows failed logon for spray correlation (4625)
+name: windows_failed_logon_4625_spray
+id: 9d011487-d01d-4adb-ac35-a6cd0cb38f97
+status: experimental
+description: A Windows account failed to authenticate (used in the spray-succeeded correlation).
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: low
+---
+title: Windows successful remote logon (4624 type 3), real account
+name: windows_successful_remote_logon
+id: cbaad178-a237-4fea-bedb-06cce5c5ea9d
+status: experimental
+description: A successful network logon by a real account (not the anonymous null session or a machine account).
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+  filter_anonymous:
+    TargetUserName: 'ANONYMOUS LOGON'
+  filter_machine:
+    TargetUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+level: low
+---
+title: Password spray succeeded
+id: 19565265-ee3f-46db-a458-95c7c04ecc15
+status: experimental
+description: >
+  A successful remote logon from a source IP that produced multiple failed logons
+  within five minutes - a brute force / password spray that worked. The anonymous
+  null-session probe and machine accounts are excluded to avoid false positives.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://attack.mitre.org/techniques/T1078/
+author: soc-home-lab
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.initial-access
+  - attack.t1078
+correlation:
+  type: temporal_ordered
+  rules:
+    - windows_failed_logon_4625_spray
+    - windows_successful_remote_logon
+  group-by:
+    - IpAddress
+  timespan: 5m
+level: critical
