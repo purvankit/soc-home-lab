@@ -40,7 +40,8 @@ The four machines are never all running at once: with the measured host use, the
 - OUs: `Lab Users`, `Lab Groups`, `Lab Servers`, `Lab Workstations` (WS01 joins here).
 - 5 users: `alice.it`, `bob.it` (group `IT`); `carol.fin`, `dave.fin`, `erin.fin` (group `Finance`). `erin.fin` has a deliberately weak password for the password-spray test.
 - Extra domain admin `adm.it`.
-- Service account `svc-sql` with SPN `MSSQLSvc/dc01.lab.local:1433` and a weak password (Kerberoasting target).
+- Service account `svc-sql` with SPN `MSSQLSvc/dc01.lab.local:1433` (Kerberoasting target). On Server 2025 it uses AES by default. Detection is on the **4769 service-ticket request** (the attacker's action), not the offline crack, so the rule works for any encryption type.
+- Honeypot service account `svc-honey` with an SPN (e.g. `MSSQLSvc/dc01.lab.local:14330`) that no real service uses and no logon. Any 4769 request for it is malicious, giving a near zero-false-positive Kerberoasting detection (scenario 3).
 - GPO **Lab Audit Policy**, linked to the domain root and the Domain Controllers OU (link order 1). It sets advanced auditing for credential validation, Kerberos authentication and service tickets, user account and security group management, process creation, logon/logoff, account lockout and special logon. It also includes the command line in process-creation events (4688) and turns on PowerShell script-block logging (4104).
 - Built with `scripts/l2-*.ps1`. They reach the VMs on a read-only VirtualBox virtual CD (`.viso`), not a shared folder. Passwords live only in a local file outside this repo.
 

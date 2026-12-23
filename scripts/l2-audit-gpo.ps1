@@ -8,7 +8,8 @@
   Domain Controllers Policy). It contains:
     - Advanced audit policy (audit.csv in SYSVOL): logon/logoff, account
       lockout, special logon, credential validation, Kerberos authentication
-      and service tickets, user and security-group management, process creation
+      and service tickets, user and security-group management, process creation,
+      other object access (event 4698, scheduled task created)
     - "Include command line in process creation events" (event 4688)
     - PowerShell script-block logging (event 4104)
   Safe to run more than once.
@@ -31,6 +32,7 @@ $audit = [ordered]@{
     'Logoff'                             = 1
     'Account Lockout'                    = 3
     'Special Logon'                      = 1
+    'Other Object Access Events'         = 1
 }
 $inclusion = @{ 1 = 'Success'; 2 = 'Failure'; 3 = 'Success and Failure' }
 

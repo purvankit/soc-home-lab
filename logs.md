@@ -10,28 +10,42 @@ Language: ASD-STE100 (Simplified Technical English). Newest entries are at the t
 | L1 | Wazuh SIEM running | Passed 2026-12-22 |
 | L2 | Active Directory domain | Passed 2026-12-22 |
 | L3 | Telemetry | Passed 2026-12-23 |
-| L4 | Attack simulation | Not started |
-| L5 | Detection engineering | Not started |
+| L4+L5 | Detection engineering (detection-first loop) | In progress. Events captured for scenarios 1–3. No detection rules written yet. |
 | L6 | Incident response | Not started |
-| L7 | Cloud and IIoT sources | Not started |
+| L7 | Cloud and IIoT sources | Not started (deferred to late, kept) |
 | L8 | Write-up and demo | Not started |
 
 ## Next 3 tasks (from the roadmap)
 
-1. **L4:** Install Atomic Red Team (PowerShell module) on WS01 only. KALI (10.10.10.66) is already on LabNet.
-2. **L4:** Write `attacks/plan.md`: each scenario, the exact command, the time, and the expected evidence.
-3. **L4:** Run the 8 scenarios one at a time. Record the start and end times.
+1. Apply the honeypot account `svc-honey` on DC01 (re-run the populate script), then write the Wazuh rules + Sigma + coverage rows for scenarios 1–3 from the events already captured.
+2. Run scenarios 4–8, one at a time (LabNet only), and for each follow the loop: catch the event, write the rule, test it fires, document it.
+3. Run a 2-hour benign baseline and tune any rule that fires. Build the ATT&CK Navigator layer.
 
 ## Open items
 
 | Item | Action | When |
 |---|---|---|
-| KALI has no snapshot. | Make a clean snapshot before the first attack. | L4 |
+| Scheduled task events (4698) are not in the Lab Audit Policy. Scenario 7 needs them. | Add the subcategory "Other Object Access Events". | Before the L4 attacks |
+| The Sysmon configuration does not record access to LSASS (event 10). Scenario 8 needs it. | Add a rule for `lsass.exe` to the configuration. | Before the L4 attacks |
+| (done) KALI snapshot `l4-clean` taken; DC01/WS01 snapshot `l4-ready` taken. | — | L4 |
 | RAM is limited. With Wazuh, DC01 and WS01 on, the laptop had 2.4 GB available. KALI needs 2 GB. | Close other applications. Measure again before the attacks start. | L4 |
-| The Wazuh vulnerability scanner downloaded a database of 14 GB. Drive E: has 190 GB free. | Decide if the lab needs the scanner. If not, disable it. | Before L4 |
+| The Wazuh vulnerability scanner downloaded a database of 14 GB. Drive E: has 188 GB free. | Decide if the lab needs the scanner. If not, disable it. | Before L4 |
 | LabNet VMs can connect to all host services on 127.0.0.1 through 10.10.10.1. | Do not attack 10.10.10.1. This is in the rules of engagement. | L4 |
 
 ## Log
+
+### L4+L5: Detection engineering (detection-first, in progress)
+
+**2026-12-23**
+- Adopted a detection-first direction (new roadmap `_private/roadmap/SOC lab detection-first plan.pdf`). The attacks only make events; the deliverable is the detection (Wazuh rule + Sigma + a row in `docs/detection-coverage.md`), and each rule catches the attacker's action, not the result. Merged the attack and detection milestones into one per-scenario loop. Scenario 3 is now a single Kerberoast run detected on the 4769 request, with a honeypot account `svc-honey` for a near zero-false-positive rule (added to `scripts/l2-ad-populate.ps1`, to apply on DC01). Removed the earlier RC4 before/after approach and `scripts/l4-svc-sql-rc4.ps1`. Decisions: cloud/IIoT kept but deferred; Wazuh active response kept; demo video kept for last. Created `docs/detection-coverage.md`. Updated the private project notes and roadmap, `attacks/plan.md`, `docs/lab-plan.md`, and the attack matrix. Moved the new roadmap into `_private/` so it stays off GitHub.
+- Redesigned Scenario 3 (Kerberoasting) as a before-and-after demonstration. Reason: Server 2025 defaults `svc-sql` to AES, so the default Impacket roast (which asks for RC4) was refused (`KDC_ERR_ETYPE_NOSUPP`) with no crackable ticket. New plan: (3a) roast the AES-default account with an AES-capable tool to show AES resists cracking; (3b) flip `svc-sql` to RC4 (the misconfiguration a real company might have), roast again for a fast-cracking RC4 ticket, then revert. The detection catches the RC4 downgrade. Updated `attacks/plan.md`, `docs/lab-plan.md`, `scripts/l2-ad-populate.ps1`, the private attack matrix, and added `scripts/l4-svc-sql-rc4.ps1` (flip/revert, no passwords). The earlier refusal is kept as evidence `docs/evidence/L4/s3-rc4-refused-on-aes-default.json`. Not yet run.
+- Captured Scenario 2 (spray succeeds, T1078/T1110). This is the success half of the same NetExec run, not a new attack. From 10.10.10.66, the four 4625 failures are followed by a 4624 type-3 NTLM success for `erin.fin` at 09:27:36 UTC (rule 92652, level 6) — four failures then a success, same source, inside 8 seconds. Evidence: `docs/evidence/L4/s2-spray-success-query.json` (and dashboard screenshot).
+- Ran Scenario 1 (password spray, T1110.003) from KALI to DC01 with NetExec over SMB. One weak password against the five users. Window 14:55–14:58 local (09:25–09:28 UTC). Result: four failed logons (event 4625, rule 60122, level 5) for `alice.it`, `bob.it`, `carol.fin`, `dave.fin` at 09:27:28–09:27:34 UTC, all from 10.10.10.66, logon type 3. Four matching 4776 NTLM failures. One success for `erin.fin` (event 4624). The authentication was NTLM, not Kerberos. Evidence: `docs/evidence/L4/s1-spray-query.json` (and dashboard screenshot). Wrote `attacks/plan.md`.
+- Applied both logging fixes inside the VMs and verified them: DC01 audit "Other Object Access Events" = Success (event 4698); WS01 Sysmon event 10 logs access to LSASS; WS01 pulled the audit policy.
+- Installed Atomic Red Team on WS01 (needed for scenarios 5 and 8). Microsoft Defender blocked the first attempt. Added a Defender folder exclusion for `C:\AtomicRedTeam` (lab VM only, a recorded deviation), then the install succeeded.
+- Made the snapshot `l4-ready` of DC01 and WS01 (powered off). This is the baseline to run the 8 scenarios from and to revert to. No attack has run yet.
+- Prepared the two logging fixes on the host. Added subcategory "Other Object Access Events" to `scripts/l2-audit-gpo.ps1` (event 4698). Added an LSASS rule to the Sysmon configuration (Sysmon event 10). Built the delivery CD `lab-l4.viso` and attached it to DC01 and WS01. Made the KALI snapshot `l4-clean`. The fixes are not yet applied inside the VMs.
+- Compared the 8 scenarios with the logging configuration. Found 2 gaps: event 4698 and Sysmon event 10 are not recorded. See Open items.
 
 ### L3: Telemetry (passed)
 

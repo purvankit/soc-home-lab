@@ -1,0 +1,116 @@
+// Scenario 3 - Kerberoasting svc-sql (T1558.003). Attacker KALI 10.10.10.66 as erin.fin.
+// Command: impacket-GetUserSPNs lab.local/erin.fin -dc-ip 10.10.10.10 -request
+// Run: 2026-12-23 15:21:30 local = 09:51:30 UTC.
+// FINDING: Server 2025 has RC4 disabled. Impacket requests an RC4 (etype 0x17) service
+//   ticket by default; the KDC refused with status 0xe (KDC_ERR_ETYPE_NOTSUPP) and issued
+//   no ticket (ticketEncryptionType 0xffffffff). The classic RC4 roast is blocked at the KDC.
+//   The SPN enumeration still succeeded (MSSQLSvc/dc01.lab.local:1433 for svc-sql).
+// Wazuh query: agent.name:DC01 and data.win.system.eventID:4769 and data.win.eventdata.ipAddress:*10.10.10.66*
+
+{
+  "total": {
+    "value": 1,
+    "relation": "eq"
+  },
+  "max_score": null,
+  "hits": [
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "ceZQoqIBeFYI86s7KgX6",
+      "_score": null,
+      "_source": {
+        "agent": {
+          "ip": "10.10.10.10",
+          "name": "DC01",
+          "id": "001"
+        },
+        "manager": {
+          "name": "wazuh.manager"
+        },
+        "data": {
+          "win": {
+            "eventdata": {
+              "logonGuid": "{00000000-0000-0000-0000-000000000000}",
+              "ticketOptions": "0x40810010",
+              "ipPort": "44786",
+              "sessionKeyEncryptionType": "0x2d",
+              "ipAddress": "::ffff:10.10.10.66",
+              "requestTicketHash": "U3F1aU01qczxQmPfViNiDAwgtrzkpud0znyMBFIlteU=",
+              "serviceSid": "S-1-0-0",
+              "responseTicketHash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+              "ticketEncryptionType": "0xffffffff",
+              "status": "0xe"
+            },
+            "system": {
+              "eventID": "4769",
+              "keywords": "0x8010000000000000",
+              "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+              "level": "0",
+              "channel": "Security",
+              "opcode": "0",
+              "message": "\"A Kerberos service ticket was requested.\r\n\r\nAccount Information:\r\n\tAccount Name:\t\t\r\n\tAccount Domain:\t\t\r\n\tLogon GUID:\t\t{00000000-0000-0000-0000-000000000000}\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nService Information:\r\n\tService Name:\t\t\r\n\tService ID:\t\tS-1-0-0\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nDomain Controller Information:\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nNetwork Information:\r\n\tClient Address:\t\t::ffff:10.10.10.66\r\n\tClient Port:\t\t44786\r\n\tAdvertized Etypes:\t-\r\n\r\nAdditional Information:\r\n\tTicket Options:\t\t0x40810010\r\n\tTicket Encryption Type:\t0xFFFFFFFF\r\n\tSession Encryption Type:\t0x2D\r\n\tFailure Code:\t\t0xE\r\n\tTransited Services:\t-\r\n\r\nTicket information\r\n\tRequest ticket hash:\t\tU3F1aU01qczxQmPfViNiDAwgtrzkpud0znyMBFIlteU=\r\n\tResponse ticket hash:\t\t47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\r\n\r\nThis event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.\r\n\r\nThis event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a different machine than the domain controller which issued the service ticket.\r\n\r\nPre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.\"",
+              "version": "2",
+              "systemTime": "2026-12-23T09:51:26.7892074Z",
+              "eventRecordID": "7093",
+              "threadID": "1712",
+              "computer": "DC01.lab.local",
+              "task": "14337",
+              "processID": "764",
+              "severityValue": "AUDIT_FAILURE",
+              "providerName": "Microsoft-Windows-Security-Auditing"
+            }
+          }
+        },
+        "rule": {
+          "firedtimes": 1,
+          "mail": false,
+          "level": 5,
+          "pci_dss": [
+            "10.2.4",
+            "10.2.5"
+          ],
+          "hipaa": [
+            "164.312.b"
+          ],
+          "tsc": [
+            "CC6.1",
+            "CC6.8",
+            "CC7.2",
+            "CC7.3"
+          ],
+          "description": "Windows DC Logon Failure",
+          "groups": [
+            "windows",
+            "windows_security",
+            "authentication_failed"
+          ],
+          "id": "60131",
+          "nist_800_53": [
+            "AU.14",
+            "AC.7"
+          ],
+          "gpg13": [
+            "7.1"
+          ],
+          "gdpr": [
+            "IV_35.7.d",
+            "IV_32.2"
+          ]
+        },
+        "decoder": {
+          "name": "windows_eventchannel"
+        },
+        "input": {
+          "type": "log"
+        },
+        "@timestamp": "2026-12-23T09:51:30.553Z",
+        "location": "EventChannel",
+        "id": "1798019490.24094950",
+        "timestamp": "2026-12-23T09:51:30.553+0000"
+      },
+      "sort": [
+        1798019490553
+      ]
+    }
+  ]
+}

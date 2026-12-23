@@ -68,10 +68,35 @@ foreach ($u in $users) {
 }
 
 # --- SPN for Kerberoasting --------------------------------------------------
+# svc-sql keeps the Server 2025 default encryption (AES). Detection (scenario 3) is on
+# the 4769 service-ticket request (the attacker's action), not the offline crack, so it
+# works for any encryption type. No RC4 toggling is done.
 $spn  = 'MSSQLSvc/dc01.lab.local:1433'
 $svc  = Get-ADUser -Identity 'svc-sql' -Properties ServicePrincipalNames
 if ($svc.ServicePrincipalNames -contains $spn) { "SPN exists:     $spn" }
 else { Set-ADUser -Identity 'svc-sql' -ServicePrincipalNames @{ Add = $spn }; "SPN added:      $spn" }
+
+# --- Honeypot SPN account (scenario 3 clean detection) ----------------------
+# svc-honey carries an SPN but has no real use, so ANY 4769 ticket request for it is
+# malicious -> a near zero-false-positive Kerberoasting rule. Its password is a long
+# random string generated here; it is never stored and the account never logs in.
+$honeySpn = 'MSSQLSvc/dc01.lab.local:14330'
+if (Get-ADUser -Filter "SamAccountName -eq 'svc-honey'") {
+    "User exists:    svc-honey (honeypot)"
+} else {
+    $honeyPlain = -join ((48..57) + (65..90) + (97..122) + (35, 36, 37, 38, 42, 64) |
+        Get-Random -Count 28 | ForEach-Object { [char]$_ })
+    $honeyPw = ConvertTo-SecureString $honeyPlain -AsPlainText -Force
+    New-ADUser -Name 'svc-honey' -SamAccountName 'svc-honey' -UserPrincipalName "svc-honey@$($domain.DNSRoot)" `
+        -DisplayName 'SQL Reporting (do not use)' `
+        -Description 'Honeypot. Any Kerberos ticket request for this account is suspicious.' `
+        -Path $usersOU -AccountPassword $honeyPw -Enabled $true -PasswordNeverExpires $true
+    Clear-Variable honeyPlain
+    "User created:   svc-honey (honeypot)"
+}
+$honey = Get-ADUser -Identity 'svc-honey' -Properties ServicePrincipalNames
+if ($honey.ServicePrincipalNames -contains $honeySpn) { "SPN exists:     $honeySpn" }
+else { Set-ADUser -Identity 'svc-honey' -ServicePrincipalNames @{ Add = $honeySpn }; "SPN added:      $honeySpn" }
 
 # --- Summary ------------------------------------------------------------------
 Write-Host ''

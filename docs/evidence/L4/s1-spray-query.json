@@ -1,0 +1,234 @@
+// Scenario 1 - password spray (T1110.003). Attacker KALI 10.10.10.66 -> DC01.
+// Run window: 2026-12-23 14:55-14:58 local = 09:25-09:28 UTC.
+// Wazuh query (Discover): rule.groups:windows AND data.win.system.eventID:(4625 OR 4776) AND agent.name:DC01
+// Below: the four 4625 failed-logon events (distinct users, one source, type 3, subStatus 0xc000006a).
+
+{
+  "total": {
+    "value": 8,
+    "relation": "eq"
+  },
+  "max_score": null,
+  "hits": [
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "quY6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:28.102Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "alice.it"
+            },
+            "system": {
+              "eventID": "4776"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Windows audit failure event",
+          "id": "60104"
+        }
+      },
+      "sort": [
+        1798018048102
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "q-Y6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:28.102Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "alice.it",
+              "ipAddress": "10.10.10.66",
+              "subStatus": "0xc000006a",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018048102
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "rOY6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:30.500Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "bob.it"
+            },
+            "system": {
+              "eventID": "4776"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Windows audit failure event",
+          "id": "60104"
+        }
+      },
+      "sort": [
+        1798018050500
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "reY6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:30.502Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "bob.it",
+              "ipAddress": "10.10.10.66",
+              "subStatus": "0xc000006a",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018050502
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "ruY6oqIBeFYI86s7NgQa",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:32.357Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "carol.fin"
+            },
+            "system": {
+              "eventID": "4776"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Windows audit failure event",
+          "id": "60104"
+        }
+      },
+      "sort": [
+        1798018052357
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "r-Y6oqIBeFYI86s7NgQa",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:32.359Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "carol.fin",
+              "ipAddress": "10.10.10.66",
+              "subStatus": "0xc000006a",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018052359
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "sOY6oqIBeFYI86s7QQTS",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:34.206Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "dave.fin"
+            },
+            "system": {
+              "eventID": "4776"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Windows audit failure event",
+          "id": "60104"
+        }
+      },
+      "sort": [
+        1798018054206
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "seY6oqIBeFYI86s7QQTS",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:34.208Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "dave.fin",
+              "ipAddress": "10.10.10.66",
+              "subStatus": "0xc000006a",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018054208
+      ]
+    }
+  ]
+}

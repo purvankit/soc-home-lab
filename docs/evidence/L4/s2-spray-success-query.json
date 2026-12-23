@@ -1,0 +1,183 @@
+// Scenario 2 - spray succeeds (T1078, T1110). Same run as Scenario 1.
+// Correlation: four 4625 failures (distinct users) then one 4624 success, same source 10.10.10.66, within 8 seconds.
+// Window: 2026-12-23 09:25-09:28 UTC. Wazuh query (Discover):
+//   agent.name:DC01 and data.win.eventdata.ipAddress:10.10.10.66 and data.win.system.eventID:(4625 or 4624)
+// Below: the full failure-then-success timeline from the attacker IP.
+
+{
+  "total": {
+    "value": 6,
+    "relation": "eq"
+  },
+  "max_score": null,
+  "hits": [
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "qeY6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:28.102Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "ANONYMOUS LOGON",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4624"
+            }
+          }
+        },
+        "rule": {
+          "level": 6,
+          "description": "Successful Remote Logon Detected - User:\\ANONYMOUS LOGON - NTLM authentication, possible pass-the-hash attack.",
+          "id": "92652"
+        }
+      },
+      "sort": [
+        1798018048102
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "q-Y6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:28.102Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "alice.it",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018048102
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "reY6oqIBeFYI86s7MgQ0",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:30.502Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "bob.it",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018050502
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "r-Y6oqIBeFYI86s7NgQa",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:32.359Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "carol.fin",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018052359
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "seY6oqIBeFYI86s7QQTS",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:34.208Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "dave.fin",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        },
+        "rule": {
+          "level": 5,
+          "description": "Logon Failure - Unknown user or bad password",
+          "id": "60122"
+        }
+      },
+      "sort": [
+        1798018054208
+      ]
+    },
+    {
+      "_index": "wazuh-alerts-4.x-2026.12.23",
+      "_id": "suY6oqIBeFYI86s7RQS7",
+      "_score": null,
+      "_source": {
+        "@timestamp": "2026-12-23T09:27:36.137Z",
+        "data": {
+          "win": {
+            "eventdata": {
+              "targetUserName": "erin.fin",
+              "ipAddress": "10.10.10.66",
+              "logonType": "3"
+            },
+            "system": {
+              "eventID": "4624"
+            }
+          }
+        },
+        "rule": {
+          "level": 6,
+          "description": "Successful Remote Logon Detected - User:\\erin.fin - NTLM authentication, possible pass-the-hash attack.",
+          "id": "92652"
+        }
+      },
+      "sort": [
+        1798018056137
+      ]
+    }
+  ]
+}
