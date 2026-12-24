@@ -12,20 +12,20 @@ Language: ASD-STE100 (Simplified Technical English). Newest entries are at the t
 | L3 | Telemetry | Passed 2026-12-23 |
 | L4+L5 | Detection engineering (detection-first loop) | Passed 2026-12-24. All 8 scenarios detected (rules 100100-100109), each fires on its attack and stayed silent through a ~4 h benign baseline (0 custom-rule alerts while 1733 normal alerts flowed). Scenario 8's rule is validated live via a target-swapped clone, because Defender + UEFI-locked LSASS PPL block the real attack (finding). Correlation rule 100101, Sigma copies, coverage matrix and ATT&CK Navigator layer all done. |
 | L6 | Incident response | Passed 2026-12-24. The 3 reports are written. The active response blocked KALI for 180 s after rule 100101 and then unblocked, tested live. All VMs restored to their clean baselines. |
-| L7 | Cloud and IIoT sources | Not started (deferred to late, kept) |
+| L7 | Cloud and IIoT sources | Passed 2026-12-25, with one open item: the cost check (see Open items). CloudTrail events and IIoT alerts are in Wazuh, both cloud rules fired on live tests, and the Wazuh user cannot write or delete. |
 | L8 | Write-up and demo | Not started |
 
 ## Next 3 tasks (from the roadmap)
 
-1. Complete L6: test the active response from KALI (block, then unblock after 180 seconds) and add the result to IR-001.
-2. Start L7: send CloudTrail events and the IIoT alert to Wazuh, and write 2 cloud rules.
-3. Start L8: write the README and the framework mapping, and record the demo video.
+1. Start L8: write the README (problem, lab diagram, how to rebuild the lab, detection matrix, links to the 3 reports).
+2. Write the table that maps the lab controls to a framework (NIST CSF 2.0 or ISO 27001).
+3. Record the 2 to 3 minute demo video and examine the repository history for secrets.
 
 ## Open items
 
 | Item | Action | When |
 |---|---|---|
-| WS01 still has the task `SOCLabPersist` and the Run key value `SOCLabRun` from scenario 7. The commands are harmless. | Restore the snapshot `l4-ready` of WS01. Then close IR-003. | End of L6 |
+| The AWS cost of L7 is not measured yet. Billing data is about 1 day late. | Examine the CloudTrail and S3 lines in AWS Billing. The target is less than 1 dollar. | From 2026-12-26, before the end of L8 |
 | (done) Scheduled task events (4698) are audited and proven by scenario 7 (rule 100107 fired). | — | L4 |
 | (done) Sysmon records access to LSASS (event 10) and rule 100109 detects it. The scenario-8 attack is blocked by Defender ASR + UEFI-locked LSASS PPL (a finding); rule logic validated live with a target-swapped clone. | — | L4 |
 | (done) DC01 snapshot `l4-ready-honeypot` (incl. svc-honey). WS01 `l4-ready`, KALI `l4-clean`. | — | L4 |
@@ -35,9 +35,30 @@ Language: ASD-STE100 (Simplified Technical English). Newest entries are at the t
 
 ## Log
 
-### L6: Incident response (in progress)
+### L7: Cloud and IIoT log sources (passed 2026-12-25)
+
+**2026-12-25**
+- Updated the project documents before L8: the baseline status of rules 100100-100109 (clean, measured on 2026-12-24) in the coverage matrix and the attack plan, the cloud section in `docs/lab-plan.md`, and the Docker Compose diff.
+- Closed L7. The project owner decided to accept it before the cost check, which stays in Open items. All other gate checks passed.
+- Deleted the temporary IAM user of the sign-in test.
+- Live test of the IIoT rule. Started one task of the IIoT detection service, ran its `spoof` attack one time (forged frequency values from `feeder-01`), then set the service back to 0 tasks. Rule 100113 (level 12) fired on the high alert 58.9 s after the service wrote it. Rule 100112 (level 3) recorded the medium alert. Evidence: `docs/evidence/L7/cloud-rules-fired.json`.
+- Live test of the sign-in rule. A temporary IAM user with no MFA and no permissions signed in to the AWS console at 18:39:16 UTC on 2026-12-24. Rule 100111 (level 10) fired 9 min 51 s later. FINDING: AWS recorded this sign-in in eu-north-1, but the lab uses ap-south-1. A trail for one region would miss it.
+- Rule 100110 (root sign-in) is tested with sample events only. No root sign-in was made on purpose.
+- Wrote 3 Sigma copies, 3 rows in the coverage matrix, the technique T1078.004 in the Navigator layer, and `configs/aws-cloud-sources.md`.
+- Tested the permissions of `wazuh-reader` with its own key: 10 of 10 checks passed. It can list the trail bucket and the IIoT log streams. AWS refused the other 8 actions, which include write and delete in the bucket and in the log group. Evidence: `docs/evidence/L7/wazuh-user-deny-test.txt`.
+- Connected Wazuh to AWS and restarted the manager, so rules 100110-100113 are active. The first real CloudTrail event (`PutBucketPolicy`, 18:30:30 UTC on 2026-12-24) was in Wazuh 3 min 38 s later (rule 80202).
+- Deployed `configs/aws-l7.yaml` as the CloudFormation stack `soc-lab-l7` in ap-south-1. The trail records management events in all regions. The bucket blocks public access and deletes objects after 14 days. The user `wazuh-reader` has only the read-only policy and no key yet.
+- Wrote `scripts/l7-wazuh-key.sh` (saves the key directly in a local file and does not show it) and `configs/aws-s3-wodle.xml` (the Wazuh AWS module). Added the module to the local manager configuration. It starts after the key exists.
 
 **2026-12-24**
+- Wrote the L7 rules and tested them with sample events in `wazuh-logtest`. Rule 100110 (level 12): root console sign-in. Rule 100111 (level 10): IAM user console sign-in without MFA. Rule 100112 (level 3): any alert of the IIoT detection service. Rule 100113 (level 12): high or critical IIoT alert. Sign-ins with MFA, failed sign-ins and federated sign-ins did not cause the new rules to fire. The manager is not restarted yet and no real cloud event was received, so these are not live tests.
+- Wrote `rules/local_decoder.xml` for the IIoT alert line, because it is plain text and not JSON. The Wazuh pre-decoder removes the time and the first word, so the decoder starts at the word `ALERT`.
+- Wrote `configs/aws-l7.yaml`, a CloudFormation template: a trail for all regions (management events), a private S3 bucket that deletes logs after 14 days, and a read-only IAM user for Wazuh. The template makes no access key.
+
+### L6: Incident response (passed 2026-12-24)
+
+**2026-12-24**
+- Committed and pushed L6 to the public repo (commit `84f8e41`): the 3 reports, the active-response config and script, and the L6 evidence. The pre-push scans found no secrets and no forbidden words. Deleted the stray `L6` snapshots from DC01 and WS01, so each VM is on its clean baseline snapshot. **L6 is complete.** Updated the resume notes to point at L7.
 - Restored the VMs to their clean baselines to end the session: DC01 to `l4-ready-honeypot`, WS01 to `l4-ready`, KALI to `l4-clean`. The WS01 restore removed the scenario-7 task `SOCLabPersist` and Run key `SOCLabRun`, which closes IR-003.
 - Tested the active response from end to end. A spray from KALI (10.10.10.66) made rule 100100 fire (17:49:39 UTC), then rule 100101 (17:49:44 UTC). DC01 ran `netsh` and blocked the address at 17:49:46 UTC, then removed the block at 17:52:46 UTC. The block started 1.8 s after the compromise alert and lasted 180.2 s, as configured. The response ran on the agent (DC01), so the manager `active-responses.log` is empty and the manager logged the two actions as rule 657. Evidence: `docs/evidence/L6/ar-block-chain.json`. Updated IR-001 and `configs/active-response.md` with the result. **L6 gate met.**
 - Configured the active response on the Wazuh manager. When rule 100101 fires, DC01 blocks the source address with `netsh` for 180 seconds. Files: `configs/active-response.md`, `configs/active-response-ossec.xml`, `scripts/l6-watch.ps1` (records the block and unblock times on DC01).

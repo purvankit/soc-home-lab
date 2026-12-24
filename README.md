@@ -15,10 +15,10 @@ Each milestone ends with a **gate**: checks proven by a screenshot, a query or a
 | L1 | Wazuh SIEM running | passed 2026-12-22 |
 | L2 | Active Directory domain (`lab.local`) | passed 2026-12-22 |
 | L3 | Telemetry (Wazuh agents, Sysmon, audit policy) | passed 2026-12-23 |
-| L4 | Attack simulation (8 scenarios) | in progress |
-| L5 | Detection engineering (≥ 8 custom rules + Sigma) | not started |
-| L6 | Incident response (3 reports, 1 active response) | not started |
-| L7 | Cloud and IIoT log sources | not started |
+| L4 | Attack simulation (8 scenarios) | passed 2026-12-24 |
+| L5 | Detection engineering (≥ 8 custom rules + Sigma) | passed 2026-12-24 |
+| L6 | Incident response (3 reports, 1 active response) | passed 2026-12-24 |
+| L7 | Cloud and IIoT log sources | passed 2026-12-25 |
 | L8 | Write-up and demo | not started |
 
 ## Repository layout
@@ -34,4 +34,4 @@ Each milestone ends with a **gate**: checks proven by a screenshot, a query or a
 | `scripts/` | helper scripts (e.g. host checks, test events) |
 
 ## Ethics and scope
-Every attack in this repo runs **only inside an isolated VirtualBox NAT network (10.10.10.0/24) against machines I own**. Nothing here is aimed at, or should be used against, systems you don't own or aren't authorised to test. Credentials in this lab are throwaway lab values and are never committed.
+Every attack in this repo runs **only inside an isolated VirtualBox NAT network (10.10.10.0/24) against machines I own**. The one exception is the L7 cloud test: a test sign-in and three forged sensor messages, sent to my own AWS account. Nothing here is aimed at, or should be used against, systems you don't own or aren't authorised to test. Credentials in this lab are throwaway lab values and are never committed.

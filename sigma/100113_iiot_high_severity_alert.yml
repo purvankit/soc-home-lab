@@ -1,0 +1,31 @@
+# L7 - high-severity alert of the IIoT detection service (T1078)
+# Wazuh equivalent: rules 100112 (all alerts) and 100113 (high/critical), decoder in rules/local_decoder.xml
+title: High or critical alert from the IIoT detection service
+id: 7f8f53ef-2df7-4a3d-9104-17e114dc5d92
+status: experimental
+description: >
+  The IIoT detection service wrote a high or critical alert to CloudWatch Logs, for
+  example a forged process value, a message flood or a replayed message. The attacker
+  uses a valid device identity. The fields come from a custom decoder, because the
+  source line is plain text.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+author: soc-home-lab
+date: 2026-12-25
+tags:
+  - attack.initial-access
+  - attack.t1078
+logsource:
+  product: iiot-monitor
+  service: worker
+  definition: CloudWatch Logs group of the detection worker, parsed to iiot.severity, iiot.rule, iiot.device, iiot.summary
+detection:
+  selection:
+    iiot.severity:
+      - high
+      - critical
+  condition: selection
+falsepositives:
+  - A faulty sensor that sends impossible values
+  - Tests of the IIoT platform
+level: high

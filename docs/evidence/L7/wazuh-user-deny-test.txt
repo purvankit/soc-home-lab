@@ -1,0 +1,12 @@
+Permission test of the IAM user wazuh-reader, 2026-12-24 18:35:08 UTC
+PASS  expected ALLOW got ALLOW s3:ListBucket (trail bucket) 
+PASS  expected ALLOW got ALLOW logs:DescribeLogStreams (IIoT group) 
+PASS  expected DENY  got DENY  s3:PutObject (trail bucket) AccessDenied
+PASS  expected DENY  got DENY  s3:DeleteObject (trail bucket) AccessDenied
+PASS  expected DENY  got DENY  s3:ListAllMyBuckets AccessDenied
+PASS  expected DENY  got DENY  logs:CreateLogStream (IIoT group) AccessDeniedException
+PASS  expected DENY  got DENY  logs:DeleteLogStream (IIoT group) AccessDeniedException
+PASS  expected DENY  got DENY  logs:DescribeLogStreams (another group) AccessDeniedException
+PASS  expected DENY  got DENY  cloudtrail:StopLogging AccessDeniedException
+PASS  expected DENY  got DENY  iam:ListUsers AccessDenied
+10/10 passed

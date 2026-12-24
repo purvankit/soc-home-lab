@@ -1,0 +1,29 @@
+# L7 - AWS root console sign-in (T1078.004)
+# Wazuh equivalent: rule 100110 in rules/local_rules.xml
+title: AWS root user console sign-in
+id: d9850330-2af5-43f6-bd13-31f20928818c
+status: experimental
+description: >
+  The root user of the AWS account signed in to the console. Daily work never needs
+  root, so any successful root sign-in is an alert, with or without MFA.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+author: soc-home-lab
+date: 2026-12-25
+tags:
+  - attack.initial-access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: Root
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - The few account tasks that only root can do
+level: high

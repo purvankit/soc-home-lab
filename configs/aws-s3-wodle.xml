@@ -1,0 +1,22 @@
+<!-- L7: Wazuh AWS module. Put this block in the manager ossec.conf.
+     The key of the read-only user is in /root/.aws/credentials, profile "wazuh"
+     (bind mount from the host, never in this repo).
+     The bucket has no <regions>, so Wazuh reads every region that has logs. This is
+     necessary because AWS records root sign-ins in us-east-1. -->
+<wodle name="aws-s3">
+  <disabled>no</disabled>
+  <interval>5m</interval>
+  <run_on_start>yes</run_on_start>
+  <skip_on_error>yes</skip_on_error>
+  <bucket type="cloudtrail">
+    <name>TRAIL_BUCKET_NAME</name>
+    <aws_profile>wazuh</aws_profile>
+    <only_logs_after>2026-DEC-24</only_logs_after>
+  </bucket>
+  <service type="cloudwatchlogs">
+    <aws_profile>wazuh</aws_profile>
+    <aws_log_groups>/ecs/iiot-worker</aws_log_groups>
+    <regions>ap-south-1</regions>
+    <only_logs_after>2026-DEC-24</only_logs_after>
+  </service>
+</wodle>

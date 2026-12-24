@@ -14,6 +14,7 @@ Wazuh **4.14.12** single-node, from the official [`wazuh-docker`](https://github
    - All default passwords replaced. Values come from a local `.env` file (`${INDEXER_PASSWORD}`, `${DASHBOARD_PASSWORD}`, `${API_PASSWORD}`) that is never committed.
    - Every published port is bound to `127.0.0.1`. Nothing is reachable from the Wi-Fi.
    - The indexer heap stays at `-Xms1g -Xmx1g`.
+   - Since L7, the AWS key folder is mounted read-only in the manager (see [`aws-cloud-sources.md`](aws-cloud-sources.md)).
 5. The new `admin` and `kibanaserver` passwords are hashed with the indexer's own `hash.sh` and written into `config/wazuh_indexer/internal_users.yml` before the first start. The new API password also goes into `config/wazuh_dashboard/wazuh.yml`. These files stay local.
 6. `docker compose up -d`
 

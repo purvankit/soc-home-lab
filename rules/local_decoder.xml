@@ -1,0 +1,15 @@
+<!-- SOC home lab: custom Wazuh decoders. -->
+
+<!-- L7: alert line of the IIoT detection service, read from CloudWatch Logs.
+     Example:
+     2026-01-01 10:00:00,123 worker ALERT high R3.message_flood feeder-01: 60 messages in 10s (limit 30) -->
+<!-- The pre-decoder removes the timestamp and the word "worker", so match from ALERT. -->
+<decoder name="iiot-worker">
+  <prematch type="pcre2">ALERT \w+ R\d+\.\w+ </prematch>
+</decoder>
+
+<decoder name="iiot-worker-fields">
+  <parent>iiot-worker</parent>
+  <regex type="pcre2">ALERT (\w+) (R\d+\.\w+) (\S+): (.+)</regex>
+  <order>iiot.severity, iiot.rule, iiot.device, iiot.summary</order>
+</decoder>

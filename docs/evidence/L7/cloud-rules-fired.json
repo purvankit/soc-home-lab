@@ -1,0 +1,64 @@
+{
+ "note": "L7 live tests, 2026-12-24 (UTC). (1) Console sign-in of a temporary IAM user with no MFA and no permissions. (2) One run of the IIoT \"spoof\" attack: forged frequency values from the identity feeder-01. The public IP and the account ID are removed.",
+ "count": 3,
+ "events": [
+  {
+   "event_time_utc": "2026-12-24T18:43:12.299Z",
+   "alert_time_utc": "2026-12-24T18:44:11.207+0000",
+   "delay_seconds": 58.9,
+   "rule_id": "100113",
+   "level": 12,
+   "rule": "IIoT attack: high alert R2.out_of_range on feeder-01: frequency_hz=55 outside physical range [49.0, 51.0] [T1078]",
+   "mitre": [
+    "T1078"
+   ],
+   "alert_doc_id": "auZeqaIBeFYI86s7OCXW",
+   "location": "Wazuh-AWS",
+   "iiot": {
+    "severity": "high",
+    "summary": "frequency_hz=55 outside physical range [49.0, 51.0]",
+    "rule": "R2.out_of_range",
+    "device": "feeder-01"
+   }
+  },
+  {
+   "event_time_utc": "2026-12-24T18:43:12.452Z",
+   "alert_time_utc": "2026-12-24T18:44:11.207+0000",
+   "delay_seconds": 58.8,
+   "rule_id": "100112",
+   "level": 3,
+   "rule": "IIoT: medium alert R2.rate_of_change on feeder-01: frequency_hz changing 0.79/s (max 0.5/s)",
+   "mitre": null,
+   "alert_doc_id": "a-ZeqaIBeFYI86s7OCXW",
+   "location": "Wazuh-AWS",
+   "iiot": {
+    "severity": "medium",
+    "summary": "frequency_hz changing 0.79/s (max 0.5/s)",
+    "rule": "R2.rate_of_change",
+    "device": "feeder-01"
+   }
+  },
+  {
+   "event_time_utc": "2026-12-24T18:39:16Z",
+   "alert_time_utc": "2026-12-24T18:49:06.631+0000",
+   "delay_seconds": 590.6,
+   "rule_id": "100111",
+   "level": 10,
+   "rule": "AWS: console sign-in without MFA by l7-test-nomfa from <redacted-ip> [T1078.004]",
+   "mitre": [
+    "T1078.004"
+   ],
+   "alert_doc_id": "cOZiqaIBeFYI86s7uSUz",
+   "location": "Wazuh-AWS",
+   "aws": {
+    "eventName": "ConsoleLogin",
+    "awsRegion": "eu-north-1",
+    "userType": "IAMUser",
+    "userName": "l7-test-nomfa",
+    "MFAUsed": "No",
+    "ConsoleLogin": "Success",
+    "sourceIPAddress": "<redacted-ip>"
+   }
+  }
+ ]
+}

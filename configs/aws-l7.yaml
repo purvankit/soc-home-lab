@@ -1,0 +1,105 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: SOC home lab L7 - CloudTrail to S3, and a read-only IAM user for Wazuh.
+
+# No access key is created here on purpose: a key in a template or a stack output
+# can leak. The key is created by hand and stored only on the Wazuh host.
+
+Parameters:
+  IiotLogGroup:
+    Type: String
+    Default: /ecs/iiot-worker
+    Description: CloudWatch log group of the IIoT detection service (must exist).
+  TrailName:
+    Type: String
+    Default: soc-lab-trail
+
+Resources:
+  TrailBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: delete-after-14-days
+            Status: Enabled
+            ExpirationInDays: 14
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+      Tags:
+        - { Key: project, Value: soc-home-lab }
+
+  TrailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref TrailBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CloudTrailAclCheck
+            Effect: Allow
+            Principal: { Service: cloudtrail.amazonaws.com }
+            Action: s3:GetBucketAcl
+            Resource: !GetAtt TrailBucket.Arn
+            Condition:
+              StringEquals:
+                aws:SourceArn: !Sub arn:${AWS::Partition}:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/${TrailName}
+          - Sid: CloudTrailWrite
+            Effect: Allow
+            Principal: { Service: cloudtrail.amazonaws.com }
+            Action: s3:PutObject
+            Resource: !Sub ${TrailBucket.Arn}/AWSLogs/${AWS::AccountId}/*
+            Condition:
+              StringEquals:
+                s3:x-amz-acl: bucket-owner-full-control
+                aws:SourceArn: !Sub arn:${AWS::Partition}:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/${TrailName}
+
+  # Multi-region: AWS records root sign-ins in us-east-1, so a trail that covers
+  # only ap-south-1 would miss them. No event selectors = management events only.
+  Trail:
+    Type: AWS::CloudTrail::Trail
+    DependsOn: TrailBucketPolicy
+    Properties:
+      TrailName: !Ref TrailName
+      S3BucketName: !Ref TrailBucket
+      IsLogging: true
+      IsMultiRegionTrail: true
+      IncludeGlobalServiceEvents: true
+      EnableLogFileValidation: true
+      Tags:
+        - { Key: project, Value: soc-home-lab }
+
+  WazuhUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: wazuh-reader
+      Tags:
+        - { Key: project, Value: soc-home-lab }
+      Policies:
+        - PolicyName: wazuh-read-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ListTrailBucket
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt TrailBucket.Arn
+              - Sid: ReadTrailObjects
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub ${TrailBucket.Arn}/*
+              - Sid: ReadIiotLogGroup
+                Effect: Allow
+                Action:
+                  - logs:DescribeLogStreams
+                  - logs:GetLogEvents
+                Resource:
+                  - !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${IiotLogGroup}
+                  - !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${IiotLogGroup}:*
+
+Outputs:
+  TrailBucketName:
+    Value: !Ref TrailBucket

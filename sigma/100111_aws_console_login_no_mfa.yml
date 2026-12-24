@@ -1,0 +1,32 @@
+# L7 - AWS console sign-in without MFA (T1078.004)
+# Wazuh equivalent: rule 100111 in rules/local_rules.xml
+title: AWS IAM user console sign-in without MFA
+id: 28b2a823-ff9d-4913-9084-e69080f40dbb
+status: experimental
+description: >
+  An IAM user signed in to the AWS console with only a password. Limited to IAM users:
+  for a federated session AWS records MFAUsed=No even if the identity provider asked
+  for MFA. AWS records the event in the region that handled the sign-in, so the trail
+  must cover all regions.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+author: soc-home-lab
+date: 2026-12-25
+tags:
+  - attack.initial-access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: IAMUser
+    additionalEventData.MFAUsed: 'No'
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - A new user who did not register an MFA device yet
+level: medium

@@ -45,7 +45,7 @@ not Kerberos pre-auth (4771), as the notes anticipated.
 - **Detection:** rule **100100** (level 10, T1110.003) — 3+ distinct users fail
   (4625) from one source in 5 min (`same_field` ipAddress, `different_field`
   targetUserName). Fired on the live spray from 10.10.10.66 (2026-12-23). Evidence:
-  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100100_spray.yml`; coverage row done; 2-hour baseline pending.
+  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100100_spray.yml`; coverage row done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 2 — Spray succeeds (T1078, T1110)
 
@@ -77,7 +77,7 @@ then a 4624 type-3 NTLM **success for `erin.fin` at 09:27:36** (rule 92652, leve
   response. **Tuning:** excludes ANONYMOUS LOGON and machine accounts — NetExec's
   null-session probe first fired a false positive on ANONYMOUS LOGON; after tuning it
   fires only on the real user (fired on `erin.fin`, 2026-12-23). Evidence:
-  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100101_spray_succeeded.yml`; coverage row done; 2-hour baseline pending.
+  `docs/evidence/L4/s1-s2-rules-fired-query.json`. Sigma: `sigma/100101_spray_succeeded.yml`; coverage row done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 3 — Kerberoasting `svc-sql` (T1558.003)
 
@@ -108,7 +108,7 @@ roast command requests all SPNs, so it pulls `svc-honey` too.
 - Rule **100103** (level 8): a 4769 refused with status `0xe`, not from the DC itself. The
   refused event has no service name, so 100102 cannot match it.
 - Both are deployed. 100102 fired on one ordinary test request from DC01 (2026-12-23 13:04:00
-  UTC, `docs/evidence/L4/s3-honeypot-rule-test-query.json`). The attack run is pending.
+  UTC, `docs/evidence/L4/s3-honeypot-rule-test-query.json`). The attack run is under Result.
   The DC issued that ticket with RC4 (`0x17`), so RC4 is not fully off on this DC.
 
 **Result:** The live roast from KALI was refused by the DC (status `0xe`, no service name),
@@ -125,7 +125,7 @@ so 100102 stayed silent and **100103 fired twice** on the refusal from 10.10.10.
 |---|---|
 | Time started | 2026-12-23 18:38 local / 13:08 UTC |
 | Time ended | 2026-12-23 18:38 local / 13:08 UTC |
-| Evidence | `docs/evidence/L4/s3-kerberoast-output.txt`, `s3-4769-query.json`, `s3-4769-dashboard.png`, `s3-rc4-refused-on-aes-default.json` |
+| Evidence | `docs/evidence/L4/s3-roast-detected-query.json`, `s3-honeypot-rule-test-query.json`, `s3-rc4-refused-on-aes-default.json` |
 
 ## Scenario 4 — Account added to a privileged group (T1136.002, T1098)
 
@@ -156,7 +156,7 @@ is a protected built-in group and cannot be deleted; the only effect was a 4729 
 - **Detection:** rule **100104** (level 12, T1136.002/T1098) — a member added
   (4728/4732/4756) to a built-in privileged group, matched by the group's well-known SID
   (`-512/-519/-518/-544/-516/-517/-520`) so it survives a rename or a non-English system.
-  Sigma: `sigma/100104_privileged_group_add.yml`; coverage row done; 2-hour baseline pending.
+  Sigma: `sigma/100104_privileged_group_add.yml`; coverage row done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 5 — Encoded PowerShell (T1059.001)
 
@@ -183,7 +183,7 @@ a too-early query, not a miss; a re-query showed the match.
 - **Detection:** rule **100105** (level 10, T1059.001) — a powershell/pwsh process
   (Sysmon event 1) with `-e`/`-enc`/`-EncodedCommand` followed by a base64 blob. The regex
   requires the base64 argument, so `-ExecutionPolicy Bypass/Unrestricted` does not match.
-  Sigma: `sigma/100105_encoded_powershell.yml`; coverage row done; 2-hour baseline pending.
+  Sigma: `sigma/100105_encoded_powershell.yml`; coverage row done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 6 — File download with certutil (T1105)
 
@@ -211,7 +211,7 @@ not match; the rule now matches certutil on the `newProcessName` field and the d
 indicator (`urlcache`/`verifyctl`/a URL) anywhere in the command line.
 
 - **Detection:** rule **100106** (level 10, T1105). Sigma: `sigma/100106_certutil_download.yml`;
-  coverage row done; 2-hour baseline pending.
+  coverage row done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 7 — Persistence: scheduled task + Run key (T1053.005, T1547.001)
 
@@ -242,7 +242,7 @@ Sysmon 13.
   accounts `*$` excluded, so the Group Policy client tasks a workstation registers at boot
   do not alert). Rule **100108** (level 10, T1547.001) — `reg.exe` runs an `add` to a
   `...\CurrentVersion\Run` key. Sigma: `sigma/100107_scheduled_task_persistence.yml`,
-  `sigma/100108_runkey_persistence.yml`; coverage rows done; 2-hour baseline pending.
+  `sigma/100108_runkey_persistence.yml`; coverage rows done; baseline clean (~4 h, 2026-12-24).
 
 ## Scenario 8 — LSASS memory access / credential dump (T1003.001)
 
@@ -277,4 +277,4 @@ notepad entry and the dump files were all reverted.
   is lsass.exe and the granted access includes PROCESS_VM_READ (the 0x10 bit), excluding
   Defender's MsMpEng. First version over-fired on benign svchost query access (mask 0x1000);
   fixed to a positive VM_READ match, which is baseline-clean. Sigma:
-  `sigma/100109_lsass_memory_access.yml`; coverage row done; 2-hour baseline pending.
+  `sigma/100109_lsass_memory_access.yml`; coverage row done; baseline clean (~4 h, 2026-12-24).

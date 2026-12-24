@@ -202,3 +202,56 @@
   </rule>
 
 </group>
+
+<!-- L7: cloud and IIoT log sources. -->
+<group name="lab,detection,cloud,">
+
+  <!-- Root console sign-in (T1078.004). Daily work never needs root, so any
+       successful root sign-in is an alert, with or without MFA. -->
+  <rule id="100110" level="12">
+    <if_sid>80253</if_sid>
+    <field name="aws.userIdentity.type">^Root$</field>
+    <field name="aws.responseElements.ConsoleLogin">^Success$</field>
+    <options>no_full_log</options>
+    <description>AWS: root console sign-in from $(aws.sourceIPAddress) [T1078.004]</description>
+    <mitre>
+      <id>T1078.004</id>
+    </mitre>
+    <group>aws_cloudtrail,authentication_success,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- IAM user console sign-in without MFA (T1078.004). Limited to IAM users:
+       for a federated session AWS writes MFAUsed=No even if the identity
+       provider did ask for MFA. -->
+  <rule id="100111" level="10">
+    <if_sid>80253</if_sid>
+    <field name="aws.userIdentity.type">^IAMUser$</field>
+    <field name="aws.additionalEventData.MFAUsed">^No$</field>
+    <field name="aws.responseElements.ConsoleLogin">^Success$</field>
+    <options>no_full_log</options>
+    <description>AWS: console sign-in without MFA by $(aws.userIdentity.userName) from $(aws.sourceIPAddress) [T1078.004]</description>
+    <mitre>
+      <id>T1078.004</id>
+    </mitre>
+    <group>aws_cloudtrail,authentication_success,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Any alert of the IIoT detection service: visibility only. -->
+  <rule id="100112" level="3">
+    <decoded_as>iiot-worker</decoded_as>
+    <description>IIoT: $(iiot.severity) alert $(iiot.rule) on $(iiot.device): $(iiot.summary)</description>
+    <group>iiot,</group>
+  </rule>
+
+  <!-- High or critical IIoT alert (T1078: the attacker uses a valid device identity). -->
+  <rule id="100113" level="12">
+    <if_sid>100112</if_sid>
+    <field name="iiot.severity">^high$|^critical$</field>
+    <description>IIoT attack: $(iiot.severity) alert $(iiot.rule) on $(iiot.device): $(iiot.summary) [T1078]</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>iiot,attack,</group>
+  </rule>
+
+</group>

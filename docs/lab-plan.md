@@ -45,6 +45,11 @@ The four machines are never all running at once: with the measured host use, the
 - GPO **Lab Audit Policy**, linked to the domain root and the Domain Controllers OU (link order 1). It sets advanced auditing for credential validation, Kerberos authentication and service tickets, user account and security group management, process creation, logon/logoff, account lockout and special logon. It also includes the command line in process-creation events (4688) and turns on PowerShell script-block logging (4104).
 - Built with `scripts/l2-*.ps1`. They reach the VMs on a read-only VirtualBox virtual CD (`.viso`), not a shared folder. Passwords live only in a local file outside this repo.
 
+## Cloud log sources (built in L7)
+- AWS region ap-south-1, one CloudFormation stack (`configs/aws-l7.yaml`): a CloudTrail trail for all regions (management events), a private S3 bucket that deletes logs after 14 days, and a read-only IAM user for Wazuh.
+- The alerts of the IIoT detection service come from its CloudWatch log group. That service is a separate project and is normally off.
+- The Wazuh `aws-s3` module polls both sources every 5 minutes. Setup: `configs/aws-cloud-sources.md`.
+
 ## Rules of engagement
 1. Attacks run **only inside LabNet**, against DC01 and WS01. No scanning or attacking of the home network, the college network, anything on the internet, or the gateway 10.10.10.1 (it leads to the host's own services).
 2. **No host shared folders or drag-and-drop on lab VMs.** The attacker VM must not be able to reach host files. The shared clipboard is allowed, so commands can be pasted in.

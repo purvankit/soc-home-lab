@@ -6,9 +6,12 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Techniques covered by the custom Wazuh/Sigma detections built in the SOC home lab (rules 100100-100109). Each highlighted technique has at least one rule that fired on its attack inside LabNet. See docs/detection-coverage.md.",
+  "description": "Techniques covered by the custom Wazuh/Sigma detections built in the SOC home lab (rules 100100-100113). Each highlighted technique has at least one rule that fired on its attack: inside LabNet, or on a test in the lab AWS account. See docs/detection-coverage.md.",
   "filters": {
-    "platforms": ["Windows"]
+    "platforms": [
+      "Windows",
+      "IaaS"
+    ]
   },
   "sorting": 0,
   "layout": {
@@ -37,7 +40,7 @@
       "techniqueID": "T1078",
       "score": 100,
       "color": "",
-      "comment": "Rule 100101 (L12): valid-account logon from the spraying source.",
+      "comment": "Rule 100101 (L12): valid-account logon from the spraying source. Rule 100113 (L12): high or critical IIoT alert, attacker uses a valid device identity.",
       "enabled": true
     },
     {
@@ -95,10 +98,21 @@
       "color": "",
       "comment": "Rule 100109 (L12): LSASS opened with PROCESS_VM_READ. Attack blocked by Defender ASR + UEFI-locked LSASS PPL (finding); rule logic validated live via a target-swapped clone.",
       "enabled": true
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100111 (L10): AWS console sign-in without MFA. Rule 100110 (L12): root console sign-in (tested with sample events only).",
+      "enabled": true
     }
   ],
   "gradient": {
-    "colors": ["#ffffff", "#66b1ff", "#0b5fff"],
+    "colors": [
+      "#ffffff",
+      "#66b1ff",
+      "#0b5fff"
+    ],
     "minValue": 0,
     "maxValue": 100
   },
@@ -109,8 +123,14 @@
     }
   ],
   "metadata": [
-    {"name": "rules", "value": "100100-100109 in rules/local_rules.xml"},
-    {"name": "scope", "value": "LabNet 10.10.10.0/24 only"}
+    {
+      "name": "rules",
+      "value": "100100-100113 in rules/local_rules.xml"
+    },
+    {
+      "name": "scope",
+      "value": "LabNet 10.10.10.0/24 and the lab AWS account"
+    }
   ],
   "showTacticRowBackground": false,
   "tacticRowBackground": "#dddddd",
