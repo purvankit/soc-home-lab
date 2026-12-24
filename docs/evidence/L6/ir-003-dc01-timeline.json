@@ -1,0 +1,340 @@
+{
+ "note": "DC01: account and group changes, and the net.exe commands, 2026-12-23. The password in the 4688 command line is replaced by <REDACTED>.",
+ "count": 22,
+ "events": [
+  {
+   "event_time_utc": "2026-12-23T13:20:26.204Z",
+   "alert_time_utc": "2026-12-23T13:20:29.221Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" user eviladmin <REDACTED> /add /domain"
+   },
+   "alert_doc_id": "BeYPo6IBeFYI86s7iAut"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:26.254Z",
+   "alert_time_utc": "2026-12-23T13:20:29.227Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 user eviladmin <REDACTED> /add /domain"
+   },
+   "alert_doc_id": "BuYPo6IBeFYI86s7iAut"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:26.302Z",
+   "alert_time_utc": "2026-12-23T13:20:29.229Z",
+   "agent": "DC01",
+   "event_id": "4720",
+   "rule_id": "60109",
+   "level": 8,
+   "rule": "User account enabled or created",
+   "fields": {
+    "targetUserName": "eviladmin",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e"
+   },
+   "alert_doc_id": "B-YPo6IBeFYI86s7iAut"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:26.308Z",
+   "alert_time_utc": "2026-12-23T13:20:29.230Z",
+   "agent": "DC01",
+   "event_id": "4722",
+   "rule_id": "60109",
+   "level": 8,
+   "rule": "User account enabled or created",
+   "fields": {
+    "targetUserName": "eviladmin",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e"
+   },
+   "alert_doc_id": "COYPo6IBeFYI86s7iAut"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:26.335Z",
+   "alert_time_utc": "2026-12-23T13:20:29.234Z",
+   "agent": "DC01",
+   "event_id": "4738",
+   "rule_id": "60110",
+   "level": 8,
+   "rule": "User account changed",
+   "fields": {
+    "targetUserName": "eviladmin",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e"
+   },
+   "alert_doc_id": "CeYPo6IBeFYI86s7iAut"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:38.588Z",
+   "alert_time_utc": "2026-12-23T13:20:40.497Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" group \\\"Domain Admins\\\" eviladmin /add/domain"
+   },
+   "alert_doc_id": "EOYPo6IBeFYI86s7zQtM"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:38.612Z",
+   "alert_time_utc": "2026-12-23T13:20:40.499Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 group \\\"Domain Admins\\\" eviladmin /add/domain"
+   },
+   "alert_doc_id": "EeYPo6IBeFYI86s7zQtM"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:46.897Z",
+   "alert_time_utc": "2026-12-23T13:20:50.652Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" group \\\"Domain Admins\\\" eviladmin /add /domain"
+   },
+   "alert_doc_id": "FeYPo6IBeFYI86s70Qs4"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:46.920Z",
+   "alert_time_utc": "2026-12-23T13:20:50.656Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 group \\\"Domain Admins\\\" eviladmin /add /domain"
+   },
+   "alert_doc_id": "F-YPo6IBeFYI86s70Qs4"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:20:46.967Z",
+   "alert_time_utc": "2026-12-23T13:20:50.659Z",
+   "agent": "DC01",
+   "event_id": "4728",
+   "rule_id": "60159",
+   "level": 12,
+   "rule": "Domain Admins Group Changed",
+   "fields": {
+    "targetUserName": "Domain Admins",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "memberName": "CN=eviladmin,CN=Users,DC=lab,DC=local"
+   },
+   "alert_doc_id": "GOYPo6IBeFYI86s70Qs4"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:42.039Z",
+   "alert_time_utc": "2026-12-23T13:23:43.750Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" group \\\"Domain Admins\\\" eviladmin /del /domain"
+   },
+   "alert_doc_id": "J-YSo6IBeFYI86s7cwu-"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:42.067Z",
+   "alert_time_utc": "2026-12-23T13:23:43.752Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 group \\\"Domain Admins\\\" eviladmin /del /domain"
+   },
+   "alert_doc_id": "KOYSo6IBeFYI86s7cwu-"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:42.097Z",
+   "alert_time_utc": "2026-12-23T13:23:43.754Z",
+   "agent": "DC01",
+   "event_id": "4729",
+   "rule_id": "60159",
+   "level": 12,
+   "rule": "Domain Admins Group Changed",
+   "fields": {
+    "targetUserName": "Domain Admins",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "memberName": "CN=eviladmin,CN=Users,DC=lab,DC=local"
+   },
+   "alert_doc_id": "KeYSo6IBeFYI86s7cwu-"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:46.777Z",
+   "alert_time_utc": "2026-12-23T13:23:48.081Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" group \\\"Domain Admins\\\" eviladmin /add /domain"
+   },
+   "alert_doc_id": "MOYSo6IBeFYI86s7gwti"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:46.793Z",
+   "alert_time_utc": "2026-12-23T13:23:48.085Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 group \\\"Domain Admins\\\" eviladmin /add /domain"
+   },
+   "alert_doc_id": "MuYSo6IBeFYI86s7gwti"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:23:46.834Z",
+   "alert_time_utc": "2026-12-23T13:23:48.086Z",
+   "agent": "DC01",
+   "event_id": "4728",
+   "rule_id": "100104",
+   "level": 12,
+   "rule": "Privileged group change: CN=eviladmin,CN=Users,DC=lab,DC=local added to Domain Admins by Administrator [T1136.002/T1098]",
+   "fields": {
+    "targetUserName": "Domain Admins",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "memberName": "CN=eviladmin,CN=Users,DC=lab,DC=local"
+   },
+   "alert_doc_id": "M-YSo6IBeFYI86s7hwtJ"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:25:48.838Z",
+   "alert_time_utc": "2026-12-23T13:25:52.198Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" group \\\"Domain Admins\\\" eviladmin /del /domain"
+   },
+   "alert_doc_id": "S-YUo6IBeFYI86s7aQuo"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:25:48.853Z",
+   "alert_time_utc": "2026-12-23T13:25:52.207Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 group \\\"Domain Admins\\\" eviladmin /del /domain"
+   },
+   "alert_doc_id": "TeYUo6IBeFYI86s7aQuo"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:25:48.888Z",
+   "alert_time_utc": "2026-12-23T13:25:52.222Z",
+   "agent": "DC01",
+   "event_id": "4729",
+   "rule_id": "60159",
+   "level": 12,
+   "rule": "Domain Admins Group Changed",
+   "fields": {
+    "targetUserName": "Domain Admins",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "memberName": "CN=eviladmin,CN=Users,DC=lab,DC=local"
+   },
+   "alert_doc_id": "TuYUo6IBeFYI86s7bQuQ"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:29:12.682Z",
+   "alert_time_utc": "2026-12-23T13:29:14.495Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\net.exe\\\" user eviladmin /del /domain"
+   },
+   "alert_doc_id": "WuYXo6IBeFYI86s7lAty"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:29:12.707Z",
+   "alert_time_utc": "2026-12-23T13:29:14.498Z",
+   "agent": "DC01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e",
+    "commandLine": "C:\\\\WINDOWS\\\\system32\\\\net1 user eviladmin /del /domain"
+   },
+   "alert_doc_id": "W-YXo6IBeFYI86s7lAty"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:29:12.756Z",
+   "alert_time_utc": "2026-12-23T13:29:14.499Z",
+   "agent": "DC01",
+   "event_id": "4726",
+   "rule_id": "60111",
+   "level": 8,
+   "rule": "User account disabled or deleted",
+   "fields": {
+    "targetUserName": "eviladmin",
+    "subjectUserName": "Administrator",
+    "subjectLogonId": "0x8e72e"
+   },
+   "alert_doc_id": "XOYXo6IBeFYI86s7lAty"
+  }
+ ]
+}

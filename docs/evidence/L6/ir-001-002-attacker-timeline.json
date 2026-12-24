@@ -1,0 +1,517 @@
+{
+ "note": "All alerts on 2026-12-23 with source 10.10.10.66 (KALI). Used by IR-001 and IR-002. event_time = Windows event, alert_time = Wazuh alert.",
+ "count": 30,
+ "events": [
+  {
+   "event_time_utc": "2026-12-23T09:27:23.202Z",
+   "alert_time_utc": "2026-12-23T09:27:28.102Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\ANONYMOUS LOGON - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "ANONYMOUS LOGON",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "qeY6oqIBeFYI86s7MgQ0"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:27:23.285Z",
+   "alert_time_utc": "2026-12-23T09:27:28.102Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "alice.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "q-Y6oqIBeFYI86s7MgQ0"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:27:25.311Z",
+   "alert_time_utc": "2026-12-23T09:27:30.502Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "bob.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "reY6oqIBeFYI86s7MgQ0"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:27:27.342Z",
+   "alert_time_utc": "2026-12-23T09:27:32.359Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "carol.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "r-Y6oqIBeFYI86s7NgQa"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:27:29.360Z",
+   "alert_time_utc": "2026-12-23T09:27:34.208Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "dave.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "seY6oqIBeFYI86s7QQTS"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:27:31.388Z",
+   "alert_time_utc": "2026-12-23T09:27:36.137Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\erin.fin - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "suY6oqIBeFYI86s7RQS7"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:51:26.765Z",
+   "alert_time_utc": "2026-12-23T09:51:30.553Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\erin.fin - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "b-ZQoqIBeFYI86s7KgX6"
+  },
+  {
+   "event_time_utc": "2026-12-23T09:51:26.789Z",
+   "alert_time_utc": "2026-12-23T09:51:30.553Z",
+   "agent": "DC01",
+   "event_id": "4769",
+   "rule_id": "60131",
+   "level": 5,
+   "rule": "Windows DC Logon Failure",
+   "fields": {
+    "ipAddress": "::ffff:10.10.10.66",
+    "status": "0xe",
+    "ticketEncryptionType": "0xffffffff"
+   },
+   "alert_doc_id": "ceZQoqIBeFYI86s7KgX6"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:31:56.843Z",
+   "alert_time_utc": "2026-12-23T12:32:00.524Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\ANONYMOUS LOGON - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "ANONYMOUS LOGON",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "WObjoqIBeFYI86s7HQkM"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:31:56.929Z",
+   "alert_time_utc": "2026-12-23T12:32:00.524Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "alice.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "WebjoqIBeFYI86s7HQkM"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:31:58.943Z",
+   "alert_time_utc": "2026-12-23T12:32:02.307Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "bob.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "W-bjoqIBeFYI86s7IAnx"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:00.970Z",
+   "alert_time_utc": "2026-12-23T12:32:04.153Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "100100",
+   "level": 10,
+   "rule": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+   "fields": {
+    "targetUserName": "carol.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "XebjoqIBeFYI86s7LAmp"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:02.989Z",
+   "alert_time_utc": "2026-12-23T12:32:06.007Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "dave.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "X-bjoqIBeFYI86s7MAmS"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:05.056Z",
+   "alert_time_utc": "2026-12-23T12:32:07.890Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "YebjoqIBeFYI86s7PAlK"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:17.850Z",
+   "alert_time_utc": "2026-12-23T12:32:19.688Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "100101",
+   "level": 12,
+   "rule": "Password spray SUCCEEDED: logon success for ANONYMOUS LOGON from spraying source 10.10.10.66 [T1110/T1078]",
+   "fields": {
+    "targetUserName": "ANONYMOUS LOGON",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "ZebjoqIBeFYI86s7Ywlg"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:17.896Z",
+   "alert_time_utc": "2026-12-23T12:32:19.689Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "100100",
+   "level": 10,
+   "rule": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+   "fields": {
+    "targetUserName": "alice.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "Z-bjoqIBeFYI86s7ZwlH"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:19.935Z",
+   "alert_time_utc": "2026-12-23T12:32:21.461Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "bob.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "aebjoqIBeFYI86s7awkv"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:21.951Z",
+   "alert_time_utc": "2026-12-23T12:32:23.315Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "carol.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "a-bjoqIBeFYI86s7ggnI"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:32:23.975Z",
+   "alert_time_utc": "2026-12-23T12:32:28.198Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "100100",
+   "level": 10,
+   "rule": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+   "fields": {
+    "targetUserName": "dave.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "bebjoqIBeFYI86s7hgmw"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:48.140Z",
+   "alert_time_utc": "2026-12-23T12:38:51.383Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\ANONYMOUS LOGON - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "ANONYMOUS LOGON",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "q-bpoqIBeFYI86s7ZwlU"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:48.232Z",
+   "alert_time_utc": "2026-12-23T12:38:51.384Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "alice.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "qubpoqIBeFYI86s7ZwlU"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:50.250Z",
+   "alert_time_utc": "2026-12-23T12:38:53.162Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "bob.it",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "rebpoqIBeFYI86s7ZwlU"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:52.272Z",
+   "alert_time_utc": "2026-12-23T12:38:54.984Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "100100",
+   "level": 10,
+   "rule": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+   "fields": {
+    "targetUserName": "carol.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "sebpoqIBeFYI86s7bwke"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:54.281Z",
+   "alert_time_utc": "2026-12-23T12:38:56.786Z",
+   "agent": "DC01",
+   "event_id": "4625",
+   "rule_id": "60122",
+   "level": 5,
+   "rule": "Logon Failure - Unknown user or bad password",
+   "fields": {
+    "targetUserName": "dave.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3",
+    "status": "0xc000006d",
+    "subStatus": "0xc000006a"
+   },
+   "alert_doc_id": "s-bpoqIBeFYI86s7dgnv"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:38:56.323Z",
+   "alert_time_utc": "2026-12-23T12:38:58.679Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "100101",
+   "level": 12,
+   "rule": "Password spray SUCCEEDED: logon success for erin.fin from spraying source 10.10.10.66 [T1110/T1078]",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "tebpoqIBeFYI86s7fgnA"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:39:09.192Z",
+   "alert_time_utc": "2026-12-23T12:39:13.106Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\ANONYMOUS LOGON - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "ANONYMOUS LOGON",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "t-bpoqIBeFYI86s7xAlo"
+  },
+  {
+   "event_time_utc": "2026-12-23T12:39:09.231Z",
+   "alert_time_utc": "2026-12-23T12:39:13.106Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "100101",
+   "level": 12,
+   "rule": "Password spray SUCCEEDED: logon success for erin.fin from spraying source 10.10.10.66 [T1110/T1078]",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "uebpoqIBeFYI86s7xAlo"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:08:15.727Z",
+   "alert_time_utc": "2026-12-23T13:08:19.773Z",
+   "agent": "DC01",
+   "event_id": "4624",
+   "rule_id": "92652",
+   "level": 6,
+   "rule": "Successful Remote Logon Detected - User:\\erin.fin - NTLM authentication, possible pass-the-hash attack.",
+   "fields": {
+    "targetUserName": "erin.fin",
+    "subjectLogonId": "0x0",
+    "ipAddress": "10.10.10.66",
+    "logonType": "3"
+   },
+   "alert_doc_id": "m-YEo6IBeFYI86s7gApo"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:08:15.765Z",
+   "alert_time_utc": "2026-12-23T13:08:19.773Z",
+   "agent": "DC01",
+   "event_id": "4769",
+   "rule_id": "100103",
+   "level": 8,
+   "rule": "Possible Kerberoasting: service ticket request with unsupported encryption refused, from ::ffff:10.10.10.66 [T1558.003]",
+   "fields": {
+    "ipAddress": "::ffff:10.10.10.66",
+    "status": "0xe",
+    "ticketEncryptionType": "0xffffffff"
+   },
+   "alert_doc_id": "nuYEo6IBeFYI86s7gApo"
+  },
+  {
+   "event_time_utc": "2026-12-23T13:08:15.775Z",
+   "alert_time_utc": "2026-12-23T13:08:19.774Z",
+   "agent": "DC01",
+   "event_id": "4769",
+   "rule_id": "100103",
+   "level": 8,
+   "rule": "Possible Kerberoasting: service ticket request with unsupported encryption refused, from ::ffff:10.10.10.66 [T1558.003]",
+   "fields": {
+    "ipAddress": "::ffff:10.10.10.66",
+    "status": "0xe",
+    "ticketEncryptionType": "0xffffffff"
+   },
+   "alert_doc_id": "neYEo6IBeFYI86s7gApo"
+  }
+ ]
+}

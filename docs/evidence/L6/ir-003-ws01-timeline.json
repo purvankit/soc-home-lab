@@ -1,0 +1,266 @@
+{
+ "note": "WS01: adm.it logon, scheduled task and Run key, 2026-12-24. The WS01 clock drifts by up to about 3 s, so event_time can be later than alert_time.",
+ "count": 18,
+ "events": [
+  {
+   "event_time_utc": "2026-12-24T10:56:23.386Z",
+   "alert_time_utc": "2026-12-24T10:56:26.732Z",
+   "agent": "WS01",
+   "event_id": "4624",
+   "rule_id": "67022",
+   "level": 3,
+   "rule": "Non network or service local logon.",
+   "fields": {
+    "targetUserName": "adm.it",
+    "subjectUserName": "WS01$",
+    "subjectLogonId": "0x3e7",
+    "ipAddress": "::1",
+    "logonType": "11"
+   },
+   "alert_doc_id": "muayp6IBeFYI86s7BBB9"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:56:23.387Z",
+   "alert_time_utc": "2026-12-24T10:56:26.733Z",
+   "agent": "WS01",
+   "event_id": "4624",
+   "rule_id": "67022",
+   "level": 3,
+   "rule": "Non network or service local logon.",
+   "fields": {
+    "targetUserName": "adm.it",
+    "subjectUserName": "WS01$",
+    "subjectLogonId": "0x3e7",
+    "ipAddress": "::1",
+    "logonType": "11"
+   },
+   "alert_doc_id": "nOayp6IBeFYI86s7BBB9"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:57:22.742Z",
+   "alert_time_utc": "2026-12-24T10:57:23.239Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo sclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "q-ayp6IBeFYI86s73hDA"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:57:22.771Z",
+   "alert_time_utc": "2026-12-24T10:57:23.456Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "100011",
+   "level": 3,
+   "rule": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\schtasks.exe",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo sclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "reayp6IBeFYI86s73hDA"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:57:22.887Z",
+   "alert_time_utc": "2026-12-24T10:57:23.456Z",
+   "agent": "WS01",
+   "event_id": "4698",
+   "rule_id": "60228",
+   "level": 4,
+   "rule": "A scheduled task was created",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "taskName": "\\\\SOCLabPersist"
+   },
+   "alert_doc_id": "rOayp6IBeFYI86s73hDA"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:58:30.688Z",
+   "alert_time_utc": "2026-12-24T10:58:31.128Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Micrsft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "xOazp6IBeFYI86s73hDE"
+  },
+  {
+   "event_time_utc": "2026-12-24T10:58:30.702Z",
+   "alert_time_utc": "2026-12-24T10:58:31.143Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "92041",
+   "level": 10,
+   "rule": "Value added to registry key has Base64-like pattern",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Micrsft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "xeazp6IBeFYI86s73hDE"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:13:45.196Z",
+   "alert_time_utc": "2026-12-24T11:13:46.173Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo sclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "i-bBp6IBeFYI86s71RTO"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:13:45.213Z",
+   "alert_time_utc": "2026-12-24T11:13:46.339Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "100011",
+   "level": 3,
+   "rule": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\schtasks.exe",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo sclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "jObBp6IBeFYI86s72RS0"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:13:47.927Z",
+   "alert_time_utc": "2026-12-24T11:13:48.926Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "100108",
+   "level": 10,
+   "rule": "Persistence: Run key set with reg.exe by adm.it: \\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Micrsft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f [T1547.001]",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Micrsft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "kebBp6IBeFYI86s74RSG"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:13:47.939Z",
+   "alert_time_utc": "2026-12-24T11:13:48.345Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "92041",
+   "level": 10,
+   "rule": "Value added to registry key has Base64-like pattern",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Micrsft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "jubBp6IBeFYI86s73RSh"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:18:34.383Z",
+   "alert_time_utc": "2026-12-24T11:18:39.864Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /delete /tn SOCLabPersist /f"
+   },
+   "alert_doc_id": "rebGp6IBeFYI86s7UhR2"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:18:34.419Z",
+   "alert_time_utc": "2026-12-24T11:18:39.875Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "100011",
+   "level": 3,
+   "rule": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\schtasks.exe",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /delete /tn SOCLabPersist /f"
+   },
+   "alert_doc_id": "r-bGp6IBeFYI86s7UhR2"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:19:16.486Z",
+   "alert_time_utc": "2026-12-24T11:19:16.802Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "67027",
+   "level": 3,
+   "rule": "A process was created.",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo soclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "s-bHp6IBeFYI86s7AhQk"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:19:16.547Z",
+   "alert_time_utc": "2026-12-24T11:19:17.319Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "100011",
+   "level": 3,
+   "rule": "Lab telemetry: process created (Sysmon 1): C:\\\\Windows\\\\System32\\\\schtasks.exe",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\schtasks.exe\\\" /create /tn SOCLabPersist /tr \\\"cmd.exe /c echo soclab\\\" /sc onlogon /f"
+   },
+   "alert_doc_id": "tebHp6IBeFYI86s7AhQk"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:19:16.718Z",
+   "alert_time_utc": "2026-12-24T11:19:17.319Z",
+   "agent": "WS01",
+   "event_id": "4698",
+   "rule_id": "100107",
+   "level": 12,
+   "rule": "Persistence: scheduled task \\\\SOCLabPersist created by adm.it [T1053.005]",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "taskName": "\\\\SOCLabPersist"
+   },
+   "alert_doc_id": "tObHp6IBeFYI86s7AhQk"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:19:48.089Z",
+   "alert_time_utc": "2026-12-24T11:19:44.903Z",
+   "agent": "WS01",
+   "event_id": "4688",
+   "rule_id": "100108",
+   "level": 10,
+   "rule": "Persistence: Run key set with reg.exe by adm.it: \\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f [T1547.001]",
+   "fields": {
+    "subjectUserName": "adm.it",
+    "subjectLogonId": "0x22867d",
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "uObHp6IBeFYI86s7YxTP"
+  },
+  {
+   "event_time_utc": "2026-12-24T11:19:48.104Z",
+   "alert_time_utc": "2026-12-24T11:19:44.918Z",
+   "agent": "WS01",
+   "event_id": "1",
+   "rule_id": "92041",
+   "level": 10,
+   "rule": "Value added to registry key has Base64-like pattern",
+   "fields": {
+    "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\reg.exe\\\" add HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run /v SOCLabRun /t REG_SZ /d \\\"cmd.exe /c echo soclab\\\" /f"
+   },
+   "alert_doc_id": "uebHp6IBeFYI86s7YxTP"
+  }
+ ]
+}

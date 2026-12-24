@@ -11,20 +11,21 @@ Language: ASD-STE100 (Simplified Technical English). Newest entries are at the t
 | L2 | Active Directory domain | Passed 2026-12-22 |
 | L3 | Telemetry | Passed 2026-12-23 |
 | L4+L5 | Detection engineering (detection-first loop) | Passed 2026-12-24. All 8 scenarios detected (rules 100100-100109), each fires on its attack and stayed silent through a ~4 h benign baseline (0 custom-rule alerts while 1733 normal alerts flowed). Scenario 8's rule is validated live via a target-swapped clone, because Defender + UEFI-locked LSASS PPL block the real attack (finding). Correlation rule 100101, Sigma copies, coverage matrix and ATT&CK Navigator layer all done. |
-| L6 | Incident response | Not started |
+| L6 | Incident response | Passed 2026-12-24. The 3 reports are written. The active response blocked KALI for 180 s after rule 100101 and then unblocked, tested live. All VMs restored to their clean baselines. |
 | L7 | Cloud and IIoT sources | Not started (deferred to late, kept) |
 | L8 | Write-up and demo | Not started |
 
 ## Next 3 tasks (from the roadmap)
 
-1. Start L6: write the 3 incident reports (`reports/IR-001.md` to `IR-003.md`) from the spray, Kerberoast and persistence scenarios.
-2. Build the L6 active response: Wazuh blocks the attacker IP (KALI) with `netsh` when the brute-force correlation rule fires, then unblocks after a timeout; test it end-to-end on LabNet.
-3. Start L7 (deferred): CloudTrail and IIoT alert ingestion into Wazuh.
+1. Complete L6: test the active response from KALI (block, then unblock after 180 seconds) and add the result to IR-001.
+2. Start L7: send CloudTrail events and the IIoT alert to Wazuh, and write 2 cloud rules.
+3. Start L8: write the README and the framework mapping, and record the demo video.
 
 ## Open items
 
 | Item | Action | When |
 |---|---|---|
+| WS01 still has the task `SOCLabPersist` and the Run key value `SOCLabRun` from scenario 7. The commands are harmless. | Restore the snapshot `l4-ready` of WS01. Then close IR-003. | End of L6 |
 | (done) Scheduled task events (4698) are audited and proven by scenario 7 (rule 100107 fired). | — | L4 |
 | (done) Sysmon records access to LSASS (event 10) and rule 100109 detects it. The scenario-8 attack is blocked by Defender ASR + UEFI-locked LSASS PPL (a finding); rule logic validated live with a target-swapped clone. | — | L4 |
 | (done) DC01 snapshot `l4-ready-honeypot` (incl. svc-honey). WS01 `l4-ready`, KALI `l4-clean`. | — | L4 |
@@ -33,6 +34,15 @@ Language: ASD-STE100 (Simplified Technical English). Newest entries are at the t
 | LabNet VMs can connect to all host services on 127.0.0.1 through 10.10.10.1. | Do not attack 10.10.10.1. This is in the rules of engagement. | L4 |
 
 ## Log
+
+### L6: Incident response (in progress)
+
+**2026-12-24**
+- Restored the VMs to their clean baselines to end the session: DC01 to `l4-ready-honeypot`, WS01 to `l4-ready`, KALI to `l4-clean`. The WS01 restore removed the scenario-7 task `SOCLabPersist` and Run key `SOCLabRun`, which closes IR-003.
+- Tested the active response from end to end. A spray from KALI (10.10.10.66) made rule 100100 fire (17:49:39 UTC), then rule 100101 (17:49:44 UTC). DC01 ran `netsh` and blocked the address at 17:49:46 UTC, then removed the block at 17:52:46 UTC. The block started 1.8 s after the compromise alert and lasted 180.2 s, as configured. The response ran on the agent (DC01), so the manager `active-responses.log` is empty and the manager logged the two actions as rule 657. Evidence: `docs/evidence/L6/ar-block-chain.json`. Updated IR-001 and `configs/active-response.md` with the result. **L6 gate met.**
+- Configured the active response on the Wazuh manager. When rule 100101 fires, DC01 blocks the source address with `netsh` for 180 seconds. Files: `configs/active-response.md`, `configs/active-response-ossec.xml`, `scripts/l6-watch.ps1` (records the block and unblock times on DC01).
+- Wrote `reports/IR-001.md` (password spray and successful logon), `reports/IR-002.md` (Kerberoasting) and `reports/IR-003.md` (new domain administrator and persistence). Got the full event timelines from the indexer. Evidence: `docs/evidence/L6/`.
+- New findings from the reports: (a) the refused Kerberoasting event has no account name, but a logon event from the same address less than 40 ms before it identifies `erin.fin`; (b) event 4688 put the password of `eviladmin` in the SIEM in clear text, so it is removed from the evidence; (c) the persistence items of scenario 7 were not removed from WS01.
 
 ### L4+L5: Detection engineering (detection-first, passed 2026-12-24)
 

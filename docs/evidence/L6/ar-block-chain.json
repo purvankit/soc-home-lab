@@ -1,0 +1,46 @@
+{
+ "note": "L6 active-response live test 2026-12-24. Spray from KALI 10.10.10.66 -> rule 100101 -> netsh add (block) on DC01 -> netsh delete (unblock) 180 s later. Times are Wazuh alert times (UTC).",
+ "count": 4,
+ "events": [
+  {
+   "alert_time_utc": "2026-12-24T17:49:39.937Z",
+   "agent": "DC01",
+   "rule_id": "100100",
+   "level": 10,
+   "rule": "Password spray: 3+ users failed from one source (10.10.10.66) in 5 min [T1110.003]",
+   "alert_doc_id": "ZeYsqaIBeFYI86s7SiSc",
+   "source_ip": "10.10.10.66",
+   "user": "carol.fin"
+  },
+  {
+   "alert_time_utc": "2026-12-24T17:49:44.495Z",
+   "agent": "DC01",
+   "rule_id": "100101",
+   "level": 12,
+   "rule": "Password spray SUCCEEDED: logon success for erin.fin from spraying source 10.10.10.66 [T1110/T1078]",
+   "alert_doc_id": "beYsqaIBeFYI86s7XiQm",
+   "source_ip": "10.10.10.66",
+   "user": "erin.fin"
+  },
+  {
+   "alert_time_utc": "2026-12-24T17:49:46.276Z",
+   "agent": "DC01",
+   "rule_id": "657",
+   "level": 3,
+   "rule": "Active response: active-response/bin/netsh.exe - add",
+   "alert_doc_id": "cuYsqaIBeFYI86s7YiQR",
+   "command": "add",
+   "srcip": "10.10.10.66"
+  },
+  {
+   "alert_time_utc": "2026-12-24T17:52:46.504Z",
+   "agent": "DC01",
+   "rule_id": "657",
+   "level": 3,
+   "rule": "Active response: active-response/bin/netsh.exe - delete",
+   "alert_doc_id": "POYvqaIBeFYI86s7JSVg",
+   "command": "delete",
+   "srcip": "10.10.10.66"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<!-- L6 active response. Goes in the manager ossec.conf, inside <ossec_config>,
+     after the <command> blocks. The "netsh" command is already defined there by default. -->
+<active-response>
+  <disabled>no</disabled>
+  <command>netsh</command>
+  <location>local</location>
+  <rules_id>100101</rules_id>
+  <timeout>180</timeout>
+</active-response>
