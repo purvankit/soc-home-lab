@@ -1,0 +1,30 @@
+# Scenario 7 - persistence via a Run key (T1547.001)
+# Wazuh equivalent: rule 100108 in rules/local_rules.xml
+title: Run key set with reg.exe
+id: 8d4b2e05-9c17-4a6f-b3e2-5f1a7c0d9e38
+status: experimental
+description: >
+  reg.exe was run with an "add" to a ...\CurrentVersion\Run key, which sets an
+  autostart entry that runs at the next logon - a common persistence technique.
+  Detected on the process command line (event 4688), because the Sysmon registry
+  config used in this lab does not raise an event 13 for a value under the Run key.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: soc-home-lab
+date: 2026-12-24
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\reg.exe'
+    CommandLine|contains|all:
+      - ' add '
+      - 'CurrentVersion\Run'
+  condition: selection
+falsepositives:
+  - Software installers that register autostart entries with reg.exe
+level: high

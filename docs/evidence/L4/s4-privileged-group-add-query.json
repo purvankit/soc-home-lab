@@ -1,0 +1,103 @@
+{
+  "note": "Scenario 4 detection 2026-12-23. On DC01, eviladmin was created (4720) and added to Domain Admins (4728). Custom rule 100104 fired on the add. Query: rule.id 100104, last 10 min. Test account deleted after.",
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "wazuh-alerts-4.x-2026.12.23",
+        "_id": "M-YSo6IBeFYI86s7hwtJ",
+        "_score": null,
+        "_source": {
+          "agent": {
+            "ip": "10.10.10.10",
+            "name": "DC01",
+            "id": "001"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "data": {
+            "win": {
+              "eventdata": {
+                "subjectLogonId": "0x8e72e",
+                "targetUserName": "Domain Admins",
+                "memberSid": "S-1-5-21-4217037232-3031399007-3399902647-1115",
+                "subjectUserSid": "S-1-5-21-4217037232-3031399007-3399902647-500",
+                "subjectDomainName": "LAB",
+                "memberName": "CN=eviladmin,CN=Users,DC=lab,DC=local",
+                "targetDomainName": "LAB",
+                "targetSid": "S-1-5-21-4217037232-3031399007-3399902647-512",
+                "subjectUserName": "Administrator"
+              },
+              "system": {
+                "eventID": "4728",
+                "keywords": "0x8020000000000000",
+                "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level": "0",
+                "channel": "Security",
+                "opcode": "0",
+                "message": "\"A member was added to a security-enabled global group.\r\n\r\nSubject:\r\n\tSecurity ID:\t\tS-1-5-21-4217037232-3031399007-3399902647-500\r\n\tAccount Name:\t\tAdministrator\r\n\tAccount Domain:\t\tLAB\r\n\tLogon ID:\t\t0x8E72E\r\n\r\nMember:\r\n\tSecurity ID:\t\tS-1-5-21-4217037232-3031399007-3399902647-1115\r\n\tAccount Name:\t\tCN=eviladmin,CN=Users,DC=lab,DC=local\r\n\r\nGroup:\r\n\tSecurity ID:\t\tS-1-5-21-4217037232-3031399007-3399902647-512\r\n\tGroup Name:\t\tDomain Admins\r\n\tGroup Domain:\t\tLAB\r\n\r\nAdditional Information:\r\n\tPrivileges:\t\t-\"",
+                "version": "0",
+                "systemTime": "2026-12-23T13:23:46.8348821Z",
+                "eventRecordID": "8642",
+                "threadID": "4056",
+                "computer": "DC01.lab.local",
+                "task": "13826",
+                "processID": "768",
+                "severityValue": "AUDIT_SUCCESS",
+                "providerName": "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule": {
+            "firedtimes": 1,
+            "mail": true,
+            "level": 12,
+            "pci_dss": [
+              "10.2.5"
+            ],
+            "description": "Privileged group change: CN=eviladmin,CN=Users,DC=lab,DC=local added to Domain Admins by Administrator [T1136.002/T1098]",
+            "groups": [
+              "lab",
+              "detection",
+              "windows",
+              "group_changed",
+              "privileged_access"
+            ],
+            "mitre": {
+              "technique": [
+                "Domain Account",
+                "Account Manipulation"
+              ],
+              "id": [
+                "T1136.002",
+                "T1098"
+              ],
+              "tactic": [
+                "Persistence"
+              ]
+            },
+            "id": "100104"
+          },
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "input": {
+            "type": "log"
+          },
+          "@timestamp": "2026-12-23T13:23:48.086Z",
+          "location": "EventChannel",
+          "id": "1798032228.36823606",
+          "timestamp": "2026-12-23T13:23:48.086+0000"
+        },
+        "sort": [
+          1798032228086
+        ]
+      }
+    ]
+  }
+}

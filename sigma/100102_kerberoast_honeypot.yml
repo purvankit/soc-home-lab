@@ -1,0 +1,27 @@
+# Scenario 3 - Kerberoasting, honeypot account (T1558.003)
+# Wazuh equivalent: rule 100102 in rules/local_rules.xml
+title: Kerberos service ticket request for a honeypot account
+id: 942f8794-8162-4964-a158-b96527185a63
+status: experimental
+description: >
+  A service ticket was requested for svc-honey, a decoy account with an SPN that
+  no real service uses. Any request for it is suspicious.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: soc-home-lab
+date: 2026-12-23
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    ServiceName: svc-honey
+  condition: selection
+falsepositives:
+  - An administrator who tests the honeypot
+  - An authorised SPN audit or vulnerability scan
+level: critical

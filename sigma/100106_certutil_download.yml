@@ -1,0 +1,34 @@
+# Scenario 6 - certutil download (T1105)
+# Wazuh equivalent: rule 100106 in rules/local_rules.xml
+title: certutil used as a file downloader
+id: 7b3e1c44-2f0a-4d9b-9a1e-6c2d8f5a4b10
+status: experimental
+description: >
+  certutil.exe was run with -urlcache or -verifyctl, or with an http/https URL, which
+  turns this built-in certificate tool into a file downloader (a living-off-the-land
+  technique). Detected on the process command line.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: soc-home-lab
+date: 2026-12-23
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\certutil.exe'
+  flags:
+    CommandLine|contains:
+      - '-urlcache'
+      - '/urlcache'
+      - '-verifyctl'
+      - 'http://'
+      - 'https://'
+  condition: selection and flags
+falsepositives:
+  - Legitimate certificate retrieval or CRL verification by administrators
+level: high

@@ -1,0 +1,34 @@
+{
+  "purpose": "Benign baseline for the L4+L5 detection gate: confirm the 8 custom detection rules (100100-100109) stay silent while normal telemetry flows.",
+  "window_utc": {
+    "start": "2026-12-24T13:11:04Z",
+    "checked": "2026-12-24T17:20:35Z",
+    "duration_hours_approx": 4.15,
+    "note": "Gate requires >= 2 h; actual run was ~4 h. No attacks were run; KALI off; DC01 + WS01 idle."
+  },
+  "agents_during_window": {
+    "DC01": "Active",
+    "WS01": "Active"
+  },
+  "query_custom_rules": {
+    "index": "wazuh-alerts-*",
+    "filter": [
+      {"range": {"rule.id": {"gte": 100100, "lte": 100199}}},
+      {"range": {"@timestamp": {"gte": "2026-12-24T13:11:04Z"}}}
+    ],
+    "result": {
+      "custom_rule_alerts_in_window": 0,
+      "by_rule": "(none)"
+    }
+  },
+  "query_pipeline_liveness": {
+    "index": "wazuh-alerts-*",
+    "filter": [{"range": {"@timestamp": {"gte": "2026-12-24T13:11:04Z"}}}],
+    "result": {
+      "total_alerts_all_rules": 1733,
+      "by_agent": {"DC01": 1442, "WS01": 291},
+      "interpretation": "Built-in Wazuh rules (level >= 3) on routine Windows activity. Confirms the ingest pipeline was alive throughout, so the zero custom-rule count means the rules are silent on real baseline traffic, not that no data was logged."
+    }
+  },
+  "conclusion": "PASS. All 8 custom detection rules (100100-100109) were silent through a ~4 h benign baseline while 1733 normal alerts flowed from both agents. No rule required tuning."
+}

@@ -1,0 +1,39 @@
+# Scenario 8 - LSASS memory access / credential dump (T1003.001)
+# Wazuh equivalent: rule 100109 in rules/local_rules.xml
+title: LSASS opened with read access by an unexpected process
+id: 3f6d1a92-7b40-4e58-9c2a-1d8e5b0f7a21
+status: experimental
+description: >
+  A process opened lsass.exe with PROCESS_VM_READ access (the access a credential
+  dump needs to read LSASS memory). Benign query-only access (grantedAccess 0x1000
+  and 0x101000, without the 0x10 VM_READ bit) from svchost and Defender does not
+  match. Defender's MsMpEng is allowlisted because it reads process memory when it
+  scans.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: soc-home-lab
+date: 2026-12-24
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1038'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_defender:
+    SourceImage|endswith: '\MsMpEng.exe'
+  condition: selection and not filter_defender
+falsepositives:
+  - Antivirus / EDR and other security tools that legitimately read LSASS
+  - Some backup or monitoring agents
+level: high

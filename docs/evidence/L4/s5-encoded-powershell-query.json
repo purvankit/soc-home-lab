@@ -1,0 +1,114 @@
+{
+  "note": "Scenario 5 detection 2026-12-23. On WS01, powershell -enc <base64 of whoami> ran. Custom rule 100105 fired on the Sysmon event 1 (encoded command line). Query: rule.id 100105.",
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "wazuh-alerts-4.x-2026.12.23",
+        "_id": "EOYgo6IBeFYI86s70A0L",
+        "_score": null,
+        "_source": {
+          "agent": {
+            "ip": "10.10.10.20",
+            "name": "WS01",
+            "id": "002"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "data": {
+            "win": {
+              "eventdata": {
+                "originalFileName": "PowerShell.EXE",
+                "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "product": "Microsoft\u00ae Windows\u00ae Operating System",
+                "parentProcessGuid": "{21054940-ce3f-6b2b-f100-000000000700}",
+                "description": "Windows PowerShell",
+                "logonGuid": "{21054940-ce19-6b2b-cb1b-150000000000}",
+                "parentCommandLine": "\\\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\"",
+                "processGuid": "{21054940-cf06-6b2b-1b01-000000000700}",
+                "logonId": "0x151bcb",
+                "parentProcessId": "7844",
+                "processId": "6200",
+                "currentDirectory": "C:\\\\WINDOWS\\\\system32\\\\",
+                "utcTime": "2026-12-23 13:39:18.681",
+                "hashes": "MD5=61F649A6FDC374A6BF36C860519E017C,SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E,IMPHASH=2F87CE4617F593D7148B739BBF06D059",
+                "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "company": "Microsoft Corporation",
+                "commandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -enc dwBoAG8AYQBtAGkA",
+                "integrityLevel": "Medium",
+                "fileVersion": "10.0.26100.9278 (WinBuild.160101.0800)",
+                "user": "LAB\\\\alice.it",
+                "terminalSessionId": "1",
+                "parentUser": "LAB\\\\alice.it"
+              },
+              "system": {
+                "eventID": "1",
+                "keywords": "0x8000000000000000",
+                "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "level": "4",
+                "channel": "Microsoft-Windows-Sysmon/Operational",
+                "opcode": "0",
+                "message": "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-12-23 13:39:18.681\r\nProcessGuid: {21054940-cf06-6b2b-1b01-000000000700}\r\nProcessId: 6200\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nFileVersion: 10.0.26100.9278 (WinBuild.160101.0800)\r\nDescription: Windows PowerShell\r\nProduct: Microsoft\u00ae Windows\u00ae Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: PowerShell.EXE\r\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -enc dwBoAG8AYQBtAGkA\r\nCurrentDirectory: C:\\WINDOWS\\system32\\\r\nUser: LAB\\alice.it\r\nLogonGuid: {21054940-ce19-6b2b-cb1b-150000000000}\r\nLogonId: 0x151BCB\r\nTerminalSessionId: 1\r\nIntegrityLevel: Medium\r\nHashes: MD5=61F649A6FDC374A6BF36C860519E017C,SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E,IMPHASH=2F87CE4617F593D7148B739BBF06D059\r\nParentProcessGuid: {21054940-ce3f-6b2b-f100-000000000700}\r\nParentProcessId: 7844\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \r\nParentUser: LAB\\alice.it\"",
+                "version": "5",
+                "systemTime": "2026-12-23T13:39:18.6881078Z",
+                "eventRecordID": "7854",
+                "threadID": "3512",
+                "computer": "WS01.lab.local",
+                "task": "1",
+                "processID": "3112",
+                "severityValue": "INFORMATION",
+                "providerName": "Microsoft-Windows-Sysmon"
+              }
+            }
+          },
+          "rule": {
+            "firedtimes": 1,
+            "mail": false,
+            "level": 10,
+            "pci_dss": [
+              "10.2.5"
+            ],
+            "description": "Encoded PowerShell command line on WS01.lab.local: \\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -enc dwBoAG8AYQBtAGkA [T1059.001]",
+            "groups": [
+              "lab",
+              "detection",
+              "windows",
+              "powershell",
+              "obfuscation"
+            ],
+            "mitre": {
+              "technique": [
+                "PowerShell"
+              ],
+              "id": [
+                "T1059.001"
+              ],
+              "tactic": [
+                "Execution"
+              ]
+            },
+            "id": "100105"
+          },
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "input": {
+            "type": "log"
+          },
+          "@timestamp": "2026-12-23T13:39:15.686Z",
+          "location": "EventChannel",
+          "id": "1798033155.39268800",
+          "timestamp": "2026-12-23T13:39:15.686+0000"
+        },
+        "sort": [
+          1798033155686
+        ]
+      }
+    ]
+  }
+}

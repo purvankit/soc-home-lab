@@ -60,4 +60,145 @@
     <group>authentication_success,</group>
   </rule>
 
+  <!-- Scenario 3: Kerberoasting (T1558.003), honeypot account.
+       svc-honey is a decoy with an SPN that no real service uses, so any service
+       ticket request (4769) that names it is suspicious, from any source and with
+       any encryption type. -->
+  <rule id="100102" level="12">
+    <if_sid>60106,60131</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.serviceName" type="pcre2">(?i)^svc-honey$</field>
+    <options>no_full_log</options>
+    <description>Kerberoasting: ticket request for honeypot $(win.eventdata.serviceName) by $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress) [T1558.003]</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Scenario 3: refused service ticket request (T1558.003).
+       When the DC refuses the encryption type (status 0xe), event 4769 has NO
+       service name and NO account name, so 100102 cannot match it. This rule
+       matches the refusal itself. The DC's own requests are excluded. Lower level
+       than 100102: an old client that only supports RC4 can also cause it. -->
+  <rule id="100103" level="8">
+    <if_sid>60131</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.status" type="pcre2">(?i)^0xe$</field>
+    <field name="win.eventdata.ipAddress" negate="yes" type="pcre2">^(::1|127\.0\.0\.1|(::ffff:)?10\.10\.10\.10)$</field>
+    <options>no_full_log</options>
+    <description>Possible Kerberoasting: service ticket request with unsupported encryption refused, from $(win.eventdata.ipAddress) [T1558.003]</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Scenario 4: account added to a privileged group (T1136.002, T1098).
+       Fires when a member is added (4728 global / 4732 local / 4756 universal) to a
+       built-in privileged group, matched by the group's well-known SID so it is
+       independent of language and group rename:
+         -512 Domain Admins   -519 Enterprise Admins  -518 Schema Admins
+         -544 Administrators   -516 Domain Controllers -517 Cert Publishers
+         -520 Group Policy Creator Owners
+       Catches the attacker's action (the privileged add), not any later use. -->
+  <rule id="100104" level="12">
+    <if_sid>60113</if_sid>
+    <field name="win.system.eventID">^4728$|^4732$|^4756$|^632$|^636$|^660$</field>
+    <field name="win.eventdata.targetSid" type="pcre2">-(512|519|518|544|516|517|520)$</field>
+    <options>no_full_log</options>
+    <description>Privileged group change: $(win.eventdata.memberName) added to $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName) [T1136.002/T1098]</description>
+    <mitre>
+      <id>T1136.002</id>
+      <id>T1098</id>
+    </mitre>
+    <group>group_changed,privileged_access,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Scenario 5: encoded PowerShell (T1059.001).
+       Fires on a PowerShell process (Sysmon event 1) whose command line uses the
+       EncodedCommand switch (-e / -enc / -EncodedCommand, prefix allowed) followed
+       by a base64 blob. The regex requires the base64 argument, so it does not match
+       -ExecutionPolicy Bypass/Unrestricted. Catches the obfuscation, not the payload. -->
+  <rule id="100105" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|powershell_ise|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)[-/]e(n[a-z]*)?\s+[A-Za-z0-9+/]{15,}={0,2}</field>
+    <options>no_full_log</options>
+    <description>Encoded PowerShell command line on $(win.system.computer): $(win.eventdata.commandLine) [T1059.001]</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>powershell,obfuscation,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Scenario 6: certutil download (T1105).
+       certutil is a living-off-the-land binary: -urlcache / -verifyctl with a URL
+       turns it into a file downloader. Detected on 4688 (process creation with the
+       command line); in this lab Sysmon does not log event 1 for certutil, so 4688
+       is the source. Catches the download command, not whether the file arrives. -->
+  <rule id="100106" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)certutil\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(urlcache|verifyctl|https?://)</field>
+    <options>no_full_log</options>
+    <description>certutil used to download a file on $(win.system.computer): $(win.eventdata.commandLine) [T1105]</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>lolbin,command_and_control,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Scenario 7: persistence via a scheduled task (T1053.005).
+       Fires on 4698 (a scheduled task was created). Machine accounts (name ends in
+       $) are excluded so the Group Policy client tasks that WS01$ registers at boot
+       do not alert. Catches the task creation, whatever the task later runs. -->
+  <rule id="100107" level="12">
+    <if_sid>60228</if_sid>
+    <field name="win.system.eventID">^4698$</field>
+    <field name="win.eventdata.subjectUserName" negate="yes" type="pcre2">\$$</field>
+    <options>no_full_log</options>
+    <description>Persistence: scheduled task $(win.eventdata.taskName) created by $(win.eventdata.subjectUserName) [T1053.005]</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>persistence,windows,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Scenario 7: persistence via a Run key (T1547.001).
+       reg.exe writing an "add" to a ...\CurrentVersion\Run key sets an autostart
+       entry that runs at the next logon. Detected on 4688 (the SwiftOnSecurity
+       Sysmon config does not raise an event 13 for a value written under the Run
+       key, so 4688 command-line auditing is the source). Catches the write command. -->
+  <rule id="100108" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)reg\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s+add\s+.*CurrentVersion\\+Run</field>
+    <options>no_full_log</options>
+    <description>Persistence: Run key set with reg.exe by $(win.eventdata.subjectUserName): $(win.eventdata.commandLine) [T1547.001]</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>persistence,windows,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- Scenario 8: LSASS memory access / credential dump (T1003.001).
+       Fires on Sysmon event 10 (ProcessAccess) when the target is lsass.exe AND the
+       granted access includes PROCESS_VM_READ (0x10) - the bit a credential dump needs
+       to read LSASS memory. Benign baseline access is query-only (masks 0x1000 and
+       0x101000, no 0x10 bit) from svchost and Defender, so it does not match. The
+       grantedAccess regex matches when the second-from-last hex nibble is odd, i.e.
+       (access & 0x10) != 0. Defender's MsMpEng is also allowlisted (it reads process
+       memory during a scan). Catches the memory-read open, whatever tool is used. -->
+  <rule id="100109" level="12">
+    <if_sid>61612</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x[0-9a-f]*[13579bdf][0-9a-f]$</field>
+    <field name="win.eventdata.sourceImage" negate="yes" type="pcre2">(?i)\\MsMpEng\.exe$</field>
+    <options>no_full_log</options>
+    <description>Credential access: LSASS opened by $(win.eventdata.sourceImage) (access $(win.eventdata.grantedAccess)) [T1003.001]</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>credential_access,windows,pci_dss_10.2.5,</group>
+  </rule>
+
 </group>

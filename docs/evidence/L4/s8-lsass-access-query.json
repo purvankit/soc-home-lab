@@ -1,0 +1,26 @@
+{
+  "scenario": "8 - LSASS memory access / credential dump",
+  "attack_host": "WS01 (10.10.10.20), run as LAB\\adm.it (elevated)",
+  "att_ck": ["T1003.001 OS Credential Dumping: LSASS Memory"],
+  "attack_command": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump <lsass_pid> C:\\Windows\\Temp\\lsass.dmp full",
+  "findings": [
+    "Microsoft Defender (ASR 'block credential stealing from LSASS') blocked the rundll32/comsvcs dump BEFORE the handle was opened, so no Sysmon event 10 was produced. Unlike the certutil case (S6), there was no telemetry at all for the blocked attempt.",
+    "LSASS runs as a Protected Process with a UEFI lock: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa RunAsPPL = 0x2 and RunAsPPLBoot = 0x2. Even an elevated Task Manager 'Create dump file' on lsass.exe returned Access Denied. This is defense-in-depth: the attack cannot touch LSASS memory to generate telemetry."
+  ],
+  "rule": {
+    "rule_id": "100109",
+    "level": 12,
+    "att_ck": "T1003.001",
+    "base_rule": "61612 (Sysmon event 10, ProcessAccess)",
+    "logic": "targetImage ends with lsass.exe AND grantedAccess includes PROCESS_VM_READ (0x10 bit: second-from-last hex nibble is odd) AND sourceImage is not MsMpEng.exe (Defender).",
+    "baseline_event10_to_lsass": "Only benign query access observed (grantedAccess 0x1000 and 0x101000, no VM_READ bit) from svchost.exe and Defender MsMpEng.exe - excluded by the rule, so it is baseline-clean.",
+    "tuning_note": "First version excluded only 0x101000 and fired 16x on benign svchost 0x1000 access; fixed to a positive VM_READ match, which excludes both benign masks and still catches any dump mask."
+  },
+  "validation": {
+    "method": "Live pipeline test with a temporary clone rule, because (a) wazuh-logtest cannot reproduce the windows_eventchannel decoder routing that Windows rules need, and (b) LSASS itself is UEFI-PPL protected so no tool can open it with VM_READ on WS01.",
+    "temp_rule": "100199 - identical logic to 100109 but targetImage notepad.exe instead of lsass.exe.",
+    "trigger": "rundll32 comsvcs MiniDump of a notepad.exe process (Defender does not protect notepad). Required adding notepad.exe to the Sysmon ProcessAccess include first.",
+    "result": "Rule 100199 fired twice at 2026-12-24T12:42:05Z on real Sysmon event 10 telemetry: sourceImage rundll32.exe, targetImage Notepad.exe, grantedAccess 0x1fffff and 0x1410 (both include VM_READ). This proves rule 100109's exact detection logic matches a real LSASS-dump event; only the target-image string differs.",
+    "reverted": "Temp rule 100199 removed from the manager; the Sysmon notepad entry and the notepad dump files removed from WS01."
+  }
+}

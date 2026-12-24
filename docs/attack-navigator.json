@@ -1,0 +1,119 @@
+{
+  "name": "SOC Home Lab - Detection Coverage",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by the custom Wazuh/Sigma detections built in the SOC home lab (rules 100100-100109). Each highlighted technique has at least one rule that fired on its attack inside LabNet. See docs/detection-coverage.md.",
+  "filters": {
+    "platforms": ["Windows"]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": false,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110.003",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100100 (L10): password spray - 3+ users fail from one source in 5 min.",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100101 (L12): spray succeeded (correlation of 100100 then a success).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100101 (L12): valid-account logon from the spraying source.",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 100,
+      "color": "",
+      "comment": "Rules 100102 (L12, honeypot svc-honey) and 100103 (L8, refused 4769).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.002",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100104 (L12): member added to a built-in privileged group (by SID).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100104 (L12): privileged account manipulation (group add).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100105 (L10): encoded PowerShell (-enc + base64).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100106 (L10): certutil used as a file downloader.",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100107 (L12): scheduled task created by a user account (4698).",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100108 (L10): Run key set with reg.exe.",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 100,
+      "color": "",
+      "comment": "Rule 100109 (L12): LSASS opened with PROCESS_VM_READ. Attack blocked by Defender ASR + UEFI-locked LSASS PPL (finding); rule logic validated live via a target-swapped clone.",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": ["#ffffff", "#66b1ff", "#0b5fff"],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Covered by a custom detection (rule fired on its attack)",
+      "color": "#0b5fff"
+    }
+  ],
+  "metadata": [
+    {"name": "rules", "value": "100100-100109 in rules/local_rules.xml"},
+    {"name": "scope", "value": "LabNet 10.10.10.0/24 only"}
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

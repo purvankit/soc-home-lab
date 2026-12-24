@@ -1,0 +1,28 @@
+# Scenario 7 - persistence via a scheduled task (T1053.005)
+# Wazuh equivalent: rule 100107 in rules/local_rules.xml
+title: Scheduled task created by a user account
+id: 2a9c6f71-4e83-4c5a-bd1f-0a7c3e9d2b64
+status: experimental
+description: >
+  A scheduled task was created (event 4698). Tasks are a common persistence
+  mechanism. Machine accounts (name ending in $) are excluded so the Group Policy
+  client tasks a workstation registers at boot do not alert.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: soc-home-lab
+date: 2026-12-24
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - Software installers and administrators that create scheduled tasks
+level: high

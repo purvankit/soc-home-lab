@@ -1,0 +1,180 @@
+{
+  "note": "Scenario 3 attack detection 2026-12-23. KALI ran impacket-GetUserSPNs lab.local/erin.fin -request against DC01. DC01 refused the RC4 request (status 0xe, no service name), so honeypot rule 100102 could not match; rule 100103 fired twice on the refusal from 10.10.10.66. Query: rule.id 100103, last 15 min.",
+  "hits": {
+    "total": {
+      "value": 2
+    },
+    "hits": [
+      {
+        "_index": "wazuh-alerts-4.x-2026.12.23",
+        "_id": "nuYEo6IBeFYI86s7gApo",
+        "_score": null,
+        "_source": {
+          "agent": {
+            "ip": "10.10.10.10",
+            "name": "DC01",
+            "id": "001"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "data": {
+            "win": {
+              "eventdata": {
+                "logonGuid": "{00000000-0000-0000-0000-000000000000}",
+                "ticketOptions": "0x40810010",
+                "ipPort": "35808",
+                "sessionKeyEncryptionType": "0x2d",
+                "ipAddress": "::ffff:10.10.10.66",
+                "requestTicketHash": "Xq9giGgm9Eq1FQ8a5bJjBR2zMEAAaX/H39Tgn5MEGmc=",
+                "serviceSid": "S-1-0-0",
+                "responseTicketHash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+                "ticketEncryptionType": "0xffffffff",
+                "status": "0xe"
+              },
+              "system": {
+                "eventID": "4769",
+                "keywords": "0x8010000000000000",
+                "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level": "0",
+                "channel": "Security",
+                "opcode": "0",
+                "message": "\"A Kerberos service ticket was requested.\r\n\r\nAccount Information:\r\n\tAccount Name:\t\t\r\n\tAccount Domain:\t\t\r\n\tLogon GUID:\t\t{00000000-0000-0000-0000-000000000000}\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nService Information:\r\n\tService Name:\t\t\r\n\tService ID:\t\tS-1-0-0\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nDomain Controller Information:\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nNetwork Information:\r\n\tClient Address:\t\t::ffff:10.10.10.66\r\n\tClient Port:\t\t35808\r\n\tAdvertized Etypes:\t-\r\n\r\nAdditional Information:\r\n\tTicket Options:\t\t0x40810010\r\n\tTicket Encryption Type:\t0xFFFFFFFF\r\n\tSession Encryption Type:\t0x2D\r\n\tFailure Code:\t\t0xE\r\n\tTransited Services:\t-\r\n\r\nTicket information\r\n\tRequest ticket hash:\t\tXq9giGgm9Eq1FQ8a5bJjBR2zMEAAaX/H39Tgn5MEGmc=\r\n\tResponse ticket hash:\t\t47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\r\n\r\nThis event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.\r\n\r\nThis event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a different machine than the domain controller which issued the service ticket.\r\n\r\nPre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.\"",
+                "version": "2",
+                "systemTime": "2026-12-23T13:08:15.7655646Z",
+                "eventRecordID": "8478",
+                "threadID": "2200",
+                "computer": "DC01.lab.local",
+                "task": "14337",
+                "processID": "768",
+                "severityValue": "AUDIT_FAILURE",
+                "providerName": "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule": {
+            "firedtimes": 2,
+            "mail": false,
+            "level": 8,
+            "description": "Possible Kerberoasting: service ticket request with unsupported encryption refused, from ::ffff:10.10.10.66 [T1558.003]",
+            "groups": [
+              "lab",
+              "detection",
+              "windows"
+            ],
+            "mitre": {
+              "technique": [
+                "Kerberoasting"
+              ],
+              "id": [
+                "T1558.003"
+              ],
+              "tactic": [
+                "Credential Access"
+              ]
+            },
+            "id": "100103"
+          },
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "input": {
+            "type": "log"
+          },
+          "@timestamp": "2026-12-23T13:08:19.773Z",
+          "location": "EventChannel",
+          "id": "1798031299.36174454",
+          "timestamp": "2026-12-23T13:08:19.773+0000"
+        },
+        "sort": [
+          1798031299773
+        ]
+      },
+      {
+        "_index": "wazuh-alerts-4.x-2026.12.23",
+        "_id": "neYEo6IBeFYI86s7gApo",
+        "_score": null,
+        "_source": {
+          "agent": {
+            "ip": "10.10.10.10",
+            "name": "DC01",
+            "id": "001"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "data": {
+            "win": {
+              "eventdata": {
+                "logonGuid": "{00000000-0000-0000-0000-000000000000}",
+                "ticketOptions": "0x40810010",
+                "ipPort": "35822",
+                "sessionKeyEncryptionType": "0x2d",
+                "ipAddress": "::ffff:10.10.10.66",
+                "requestTicketHash": "Xq9giGgm9Eq1FQ8a5bJjBR2zMEAAaX/H39Tgn5MEGmc=",
+                "serviceSid": "S-1-0-0",
+                "responseTicketHash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+                "ticketEncryptionType": "0xffffffff",
+                "status": "0xe"
+              },
+              "system": {
+                "eventID": "4769",
+                "keywords": "0x8010000000000000",
+                "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level": "0",
+                "channel": "Security",
+                "opcode": "0",
+                "message": "\"A Kerberos service ticket was requested.\r\n\r\nAccount Information:\r\n\tAccount Name:\t\t\r\n\tAccount Domain:\t\t\r\n\tLogon GUID:\t\t{00000000-0000-0000-0000-000000000000}\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nService Information:\r\n\tService Name:\t\t\r\n\tService ID:\t\tS-1-0-0\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nDomain Controller Information:\r\n\tMSDS-SupportedEncryptionTypes:\t-\r\n\tAvailable Keys:\t-\r\n\r\nNetwork Information:\r\n\tClient Address:\t\t::ffff:10.10.10.66\r\n\tClient Port:\t\t35822\r\n\tAdvertized Etypes:\t-\r\n\r\nAdditional Information:\r\n\tTicket Options:\t\t0x40810010\r\n\tTicket Encryption Type:\t0xFFFFFFFF\r\n\tSession Encryption Type:\t0x2D\r\n\tFailure Code:\t\t0xE\r\n\tTransited Services:\t-\r\n\r\nTicket information\r\n\tRequest ticket hash:\t\tXq9giGgm9Eq1FQ8a5bJjBR2zMEAAaX/H39Tgn5MEGmc=\r\n\tResponse ticket hash:\t\t47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\r\n\r\nThis event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.\r\n\r\nThis event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a different machine than the domain controller which issued the service ticket.\r\n\r\nPre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.\"",
+                "version": "2",
+                "systemTime": "2026-12-23T13:08:15.7750128Z",
+                "eventRecordID": "8479",
+                "threadID": "1692",
+                "computer": "DC01.lab.local",
+                "task": "14337",
+                "processID": "768",
+                "severityValue": "AUDIT_FAILURE",
+                "providerName": "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule": {
+            "firedtimes": 1,
+            "mail": false,
+            "level": 8,
+            "description": "Possible Kerberoasting: service ticket request with unsupported encryption refused, from ::ffff:10.10.10.66 [T1558.003]",
+            "groups": [
+              "lab",
+              "detection",
+              "windows"
+            ],
+            "mitre": {
+              "technique": [
+                "Kerberoasting"
+              ],
+              "id": [
+                "T1558.003"
+              ],
+              "tactic": [
+                "Credential Access"
+              ]
+            },
+            "id": "100103"
+          },
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "input": {
+            "type": "log"
+          },
+          "@timestamp": "2026-12-23T13:08:19.774Z",
+          "location": "EventChannel",
+          "id": "1798031299.36169408",
+          "timestamp": "2026-12-23T13:08:19.774+0000"
+        },
+        "sort": [
+          1798031299774
+        ]
+      }
+    ]
+  }
+}

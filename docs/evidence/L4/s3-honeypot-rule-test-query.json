@@ -1,0 +1,107 @@
+{
+  "note": "Scenario 3 rule test 2026-12-23. One ordinary ticket request (klist) for the honeypot on DC01, not the attack. Query: rule.id 100102 or 100103.",
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "wazuh-alerts-4.x-2026.12.23",
+        "_id": "eeYAo6IBeFYI86s7ZQos",
+        "_score": null,
+        "_source": {
+          "agent": {
+            "ip": "10.10.10.10",
+            "name": "DC01",
+            "id": "001"
+          },
+          "manager": {
+            "name": "wazuh.manager"
+          },
+          "data": {
+            "win": {
+              "eventdata": {
+                "sessionKeyEncryptionType": "0x12",
+                "ipAddress": "::1",
+                "accountAvailableKeys": "N/A",
+                "requestTicketHash": "Olh2svhlhadu8cQc86eVpEgVznlFcfX2y24hkUWnOIw=",
+                "serviceSid": "S-1-5-21-4217037232-3031399007-3399902647-1114",
+                "serviceName": "svc-honey",
+                "responseTicketHash": "8vvW0iQgt3xjyYI6FcS8bWk6xk3hoa1exrKEzgBZYfw=",
+                "dCSupportedEncryptionTypes": "0x0 (N/A)",
+                "logonGuid": "{9090e870-8b36-abfe-5068-042264918357}",
+                "targetUserName": "Administrator@LAB.LOCAL",
+                "ticketOptions": "0x40810000",
+                "accountSupportedEncryptionTypes": "0x0 (N/A)",
+                "ipPort": "0",
+                "serviceAvailableKeys": "RC4, AES128-SHA96, AES256-SHA96, AES128-SHA256, AES256-SHA384",
+                "clientAdvertizedEncryptionTypes": "   AES256-CTS-HMAC-SHA1-96   AES128-CTS-HMAC-SHA1-96   RC4-HMAC-NT   RC4-HMAC-NT-EXP   RC4-HMAC-OLD-EXP",
+                "targetDomainName": "LAB.LOCAL",
+                "serviceSupportedEncryptionTypes": "0x0 (N/A)",
+                "ticketEncryptionType": "0x17",
+                "status": "0x0",
+                "dCAvailableKeys": "RC4, AES128-SHA96, AES256-SHA96"
+              },
+              "system": {
+                "eventID": "4769",
+                "keywords": "0x8020000000000000",
+                "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level": "0",
+                "channel": "Security",
+                "opcode": "0",
+                "message": "\"A Kerberos service ticket was requested.\r\n\r\nAccount Information:\r\n\tAccount Name:\t\tAdministrator@LAB.LOCAL\r\n\tAccount Domain:\t\tLAB.LOCAL\r\n\tLogon GUID:\t\t{9090e870-8b36-abfe-5068-042264918357}\r\n\tMSDS-SupportedEncryptionTypes:\t0x0 (N/A)\r\n\tAvailable Keys:\tN/A\r\n\r\nService Information:\r\n\tService Name:\t\tsvc-honey\r\n\tService ID:\t\tS-1-5-21-4217037232-3031399007-3399902647-1114\r\n\tMSDS-SupportedEncryptionTypes:\t0x0 (N/A)\r\n\tAvailable Keys:\tRC4, AES128-SHA96, AES256-SHA96, AES128-SHA256, AES256-SHA384\r\n\r\nDomain Controller Information:\r\n\tMSDS-SupportedEncryptionTypes:\t0x0 (N/A)\r\n\tAvailable Keys:\tRC4, AES128-SHA96, AES256-SHA96\r\n\r\nNetwork Information:\r\n\tClient Address:\t\t::1\r\n\tClient Port:\t\t0\r\n\tAdvertized Etypes:\t\n\t\tAES256-CTS-HMAC-SHA1-96\n\t\tAES128-CTS-HMAC-SHA1-96\n\t\tRC4-HMAC-NT\n\t\tRC4-HMAC-NT-EXP\n\t\tRC4-HMAC-OLD-EXP\r\n\r\nAdditional Information:\r\n\tTicket Options:\t\t0x40810000\r\n\tTicket Encryption Type:\t0x17\r\n\tSession Encryption Type:\t0x12\r\n\tFailure Code:\t\t0x0\r\n\tTransited Services:\t-\r\n\r\nTicket information\r\n\tRequest ticket hash:\t\tOlh2svhlhadu8cQc86eVpEgVznlFcfX2y24hkUWnOIw=\r\n\tResponse ticket hash:\t\t8vvW0iQgt3xjyYI6FcS8bWk6xk3hoa1exrKEzgBZYfw=\r\n\r\nThis event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.\r\n\r\nThis event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a different machine than the domain controller which issued the service ticket.\r\n\r\nPre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.\"",
+                "version": "2",
+                "systemTime": "2026-12-23T13:03:59.4239936Z",
+                "eventRecordID": "8434",
+                "threadID": "3760",
+                "computer": "DC01.lab.local",
+                "task": "14337",
+                "processID": "768",
+                "severityValue": "AUDIT_SUCCESS",
+                "providerName": "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule": {
+            "firedtimes": 1,
+            "mail": true,
+            "level": 12,
+            "description": "Kerberoasting: ticket request for honeypot svc-honey by Administrator@LAB.LOCAL from ::1 [T1558.003]",
+            "groups": [
+              "lab",
+              "detection",
+              "windows"
+            ],
+            "mitre": {
+              "technique": [
+                "Kerberoasting"
+              ],
+              "id": [
+                "T1558.003"
+              ],
+              "tactic": [
+                "Credential Access"
+              ]
+            },
+            "id": "100102"
+          },
+          "decoder": {
+            "name": "windows_eventchannel"
+          },
+          "input": {
+            "type": "log"
+          },
+          "@timestamp": "2026-12-23T13:04:00.638Z",
+          "location": "EventChannel",
+          "id": "1798031040.36017673",
+          "timestamp": "2026-12-23T13:04:00.638+0000"
+        },
+        "sort": [
+          1798031040638
+        ]
+      }
+    ]
+  }
+}

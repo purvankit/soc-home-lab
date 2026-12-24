@@ -1,0 +1,40 @@
+{
+  "scenario": "7 - Persistence: scheduled task + Run key",
+  "attack_host": "WS01 (10.10.10.20), run as LAB\\adm.it (elevated)",
+  "att_ck": ["T1053.005 Scheduled Task", "T1547.001 Registry Run Key"],
+  "commands": [
+    "schtasks /create /tn \"SOCLabPersist\" /tr \"cmd.exe /c echo soclab\" /sc onlogon /f",
+    "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v SOCLabRun /t REG_SZ /d \"cmd.exe /c echo soclab\" /f"
+  ],
+  "note": "An identical schtasks /create /f overwrite logs no new event; delete + create is needed for a fresh 4698. The SwiftOnSecurity Sysmon config raises no event 13 for a value written under the Run key, so the Run-key detection uses 4688 command-line auditing, not Sysmon 13.",
+  "rules_fired": [
+    {
+      "rule_id": "100107",
+      "level": 12,
+      "att_ck": "T1053.005",
+      "base_rule": "60228 (A scheduled task was created, event 4698)",
+      "timestamp_utc": "2026-12-24T11:19:17.319Z",
+      "description": "Persistence: scheduled task \\SOCLabPersist created by adm.it [T1053.005]",
+      "key_fields": {
+        "win.system.eventID": "4698",
+        "win.eventdata.taskName": "\\SOCLabPersist",
+        "win.eventdata.subjectUserName": "adm.it"
+      },
+      "tuning": "Excludes machine accounts (subjectUserName ending in $), so the Group Policy client tasks WS01$ registers at boot do not alert."
+    },
+    {
+      "rule_id": "100108",
+      "level": 10,
+      "att_ck": "T1547.001",
+      "base_rule": "67027 (process creation, event 4688)",
+      "timestamp_utc": "2026-12-24T11:19:44.903Z",
+      "description": "Persistence: Run key set with reg.exe by adm.it [T1547.001]",
+      "key_fields": {
+        "win.system.eventID": "4688",
+        "win.eventdata.newProcessName": "C:\\Windows\\System32\\reg.exe",
+        "win.eventdata.commandLine": "\"C:\\WINDOWS\\system32\\reg.exe\" add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v SOCLabRun /t REG_SZ /d \"cmd.exe /c echo soclab\" /f",
+        "win.eventdata.subjectUserName": "adm.it"
+      }
+    }
+  ]
+}

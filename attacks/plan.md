@@ -99,15 +99,23 @@ the ticket is RC4 or AES, and whether the crack ever succeeds.
   no crack timing.)
 
 **Honeypot SPN for a clean detection:** a decoy service account `svc-honey` with an SPN
-that no real service ever uses, created by `scripts/l2-ad-populate.ps1` (SPN set, no
+that no real service ever uses, created by `scripts/l4-honeypot.ps1` (SPN set, no
 logon use). Any 4769 for it is malicious, so the rule is near zero false positives. The
 roast command requests all SPNs, so it pulls `svc-honey` too.
 
 **Detection (deliverables):**
-- Wazuh rule in `rules/local_rules.xml` (ID ≥ 100000, T1558.003): fire on 4769 where
-  the target is a service account (has an SPN; exclude machine accounts ending in `$`);
-  strongest variant fires on any 4769 for the honeypot SPN. Description + level.
-- Sigma copy in `sigma/`; row in `docs/detection-coverage.md`.
+- Rule **100102** (level 12): any 4769 that names the honeypot `svc-honey`.
+- Rule **100103** (level 8): a 4769 refused with status `0xe`, not from the DC itself. The
+  refused event has no service name, so 100102 cannot match it.
+- Both are deployed. 100102 fired on one ordinary test request from DC01 (2026-12-23 13:04:00
+  UTC, `docs/evidence/L4/s3-honeypot-rule-test-query.json`). The attack run is pending.
+  The DC issued that ticket with RC4 (`0x17`), so RC4 is not fully off on this DC.
+
+**Result:** The live roast from KALI was refused by the DC (status `0xe`, no service name),
+so 100102 stayed silent and **100103 fired twice** on the refusal from 10.10.10.66
+(13:08:19 UTC). The granted/refused pair of rules covers both outcomes. Evidence:
+`docs/evidence/L4/s3-roast-detected-query.json`. Sigma copies `sigma/100102_*.yml`, `sigma/100103_*.yml`;
+  rows in `docs/detection-coverage.md`.
 - **False positives / tuning:** legitimate service tickets for service accounts happen
   in normal use, so a bare "4769 for a service account" rule is noisy. Tuning chosen:
   (a) the honeypot SPN, never used legitimately → any request is suspicious; and
@@ -115,6 +123,158 @@ roast command requests all SPNs, so it pulls `svc-honey` too.
 
 | Field | Value |
 |---|---|
-| Time started | _to fill_ |
-| Time ended | _to fill_ |
+| Time started | 2026-12-23 18:38 local / 13:08 UTC |
+| Time ended | 2026-12-23 18:38 local / 13:08 UTC |
 | Evidence | `docs/evidence/L4/s3-kerberoast-output.txt`, `s3-4769-query.json`, `s3-4769-dashboard.png`, `s3-rc4-refused-on-aes-default.json` |
+
+## Scenario 4 — Account added to a privileged group (T1136.002, T1098)
+
+- **Goal:** create a user and add it to a built-in privileged group — the action that
+  turns a foothold into domain-level control.
+- **Target / where run:** DC01, in an elevated prompt as a domain admin (`adm.it`).
+- **Commands (DC01):** `net user eviladmin <pw> /add /domain` then
+  `net group "Domain Admins" eviladmin /add /domain`. Cleanup after: remove from the
+  group and `net user eviladmin /del /domain`.
+- **Expected evidence (DC01 Security log):** 4720 (user created), 4728 (member added to
+  a global group). The add to Domain Admins carries the group's well-known SID (ends
+  `-512`).
+- **Wazuh query:** `data.win.system.eventID:(4720 OR 4728 OR 4732 OR 4756)`.
+
+| Field | Value |
+|---|---|
+| Time started | 2026-12-23 18:53 local / 13:23 UTC |
+| Time ended | 2026-12-23 ~18:55 local (account deleted after the test) |
+| Evidence | `docs/evidence/L4/s4-privileged-group-add-query.json` |
+
+**Result:** `eviladmin` created (4720) and added to Domain Admins (4728). A re-add made
+rule **100104** fire at 13:23:48 UTC. The test account was removed from the group and
+deleted (confirmed by a 4726 account-deleted event). Note: an accidental
+`net group "domain admins" del domain` (no slashes) did nothing harmful — Domain Admins
+is a protected built-in group and cannot be deleted; the only effect was a 4729 removing
+`eviladmin` from the group.
+
+- **Detection:** rule **100104** (level 12, T1136.002/T1098) — a member added
+  (4728/4732/4756) to a built-in privileged group, matched by the group's well-known SID
+  (`-512/-519/-518/-544/-516/-517/-520`) so it survives a rename or a non-English system.
+  Sigma: `sigma/100104_privileged_group_add.yml`; coverage row done; 2-hour baseline pending.
+
+## Scenario 5 — Encoded PowerShell (T1059.001)
+
+- **Goal:** run a PowerShell command hidden in a base64 `-EncodedCommand` blob — the
+  common obfuscation that hides a payload from a casual look.
+- **Target / where run:** WS01, as a normal user (`alice.it`).
+- **Command (WS01):** `powershell -enc <base64>` where the blob decodes to a benign
+  command (`whoami`). Payload is harmless; the detection is the obfuscation, not the result.
+- **Expected evidence (WS01):** Sysmon event 1 (process create) for powershell.exe with
+  the `-enc` switch and the base64 argument; also 4104 script-block logging.
+- **Wazuh query:** Sysmon event 1 where image is powershell and the command line has
+  `-enc`/`-EncodedCommand` + a base64 string.
+
+| Field | Value |
+|---|---|
+| Time started | 2026-12-23 19:09 local / 13:39 UTC |
+| Time ended | 2026-12-23 19:09 local / 13:39 UTC |
+| Evidence | `docs/evidence/L4/s5-encoded-powershell-query.json` |
+
+**Result:** The encoded command ran (Defender did not block the benign payload). Rule
+**100105** fired on the Sysmon event 1 at 13:39:18 UTC. First check returned 0 alerts —
+a too-early query, not a miss; a re-query showed the match.
+
+- **Detection:** rule **100105** (level 10, T1059.001) — a powershell/pwsh process
+  (Sysmon event 1) with `-e`/`-enc`/`-EncodedCommand` followed by a base64 blob. The regex
+  requires the base64 argument, so `-ExecutionPolicy Bypass/Unrestricted` does not match.
+  Sigma: `sigma/100105_encoded_powershell.yml`; coverage row done; 2-hour baseline pending.
+
+## Scenario 6 — File download with certutil (T1105)
+
+- **Goal:** use the built-in `certutil` as a file downloader (a living-off-the-land
+  technique) to pull a file from a web server.
+- **Target / where run:** WS01, as a normal user (`alice.it`).
+- **Command (WS01):** `certutil -urlcache -split -f http://<host>/harmless.txt`.
+- **Expected evidence (WS01):** 4688 process creation for certutil.exe with the download
+  command line. (Sysmon does not log event 1 for certutil here, so 4688 is the source.)
+- **Wazuh query:** `data.win.eventdata.newProcessName:*certutil.exe*` with the command line.
+
+| Field | Value |
+|---|---|
+| Time started | 2026-12-23 19:20 local / 13:50 UTC |
+| Time ended | 2026-12-23 19:20 local / 13:50 UTC |
+| Evidence | `docs/evidence/L4/s6-certutil-download-query.json` |
+
+**Result + finding:** Microsoft Defender **blocked** the download (access denied), and the
+file never arrived — recorded as a finding, not a failure. The 4688 events were logged
+first, so rule **100106** fired on the command line at 13:50:41 UTC. Defender's Operational
+channel is not ingested by Wazuh, so the block is host-only; Wazuh saw the attack through
+4688. One rule fix was needed: WS01 stores command lines with doubled backslashes and
+escaped quotes, so the first regex (which anchored a quote right after `certutil.exe`) did
+not match; the rule now matches certutil on the `newProcessName` field and the download
+indicator (`urlcache`/`verifyctl`/a URL) anywhere in the command line.
+
+- **Detection:** rule **100106** (level 10, T1105). Sigma: `sigma/100106_certutil_download.yml`;
+  coverage row done; 2-hour baseline pending.
+
+## Scenario 7 — Persistence: scheduled task + Run key (T1053.005, T1547.001)
+
+- **Goal:** set two autostart footholds — a scheduled task and a Run-key value — that
+  re-launch at logon.
+- **Target / where run:** WS01, in an elevated prompt as `adm.it`.
+- **Commands (WS01):**
+  `schtasks /create /tn "SOCLabPersist" /tr "cmd.exe /c echo soclab" /sc onlogon /f`
+  and `reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v SOCLabRun /t REG_SZ /d "cmd.exe /c echo soclab" /f`.
+  (Both run a harmless `echo`.)
+- **Expected evidence (WS01):** 4698 (scheduled task created) for the task; 4688 for the
+  `reg.exe add` to the Run key.
+- **Wazuh query:** `data.win.system.eventID:4698` and 4688 for `reg.exe`.
+
+| Field | Value |
+|---|---|
+| Time started | 2026-12-24 (fires at 11:19 UTC) |
+| Time ended | 2026-12-24 11:19 UTC |
+| Evidence | `docs/evidence/L4/s7-persistence-query.json` |
+
+**Result:** both rules fired at 11:19 UTC. **Two findings while testing:** (a) an identical
+`schtasks /create /f` overwrite logs **no** new event — a delete then create is needed for
+a fresh 4698; (b) the SwiftOnSecurity Sysmon config raises **no** event 13 for a value
+written under the Run key, so the Run-key detection uses 4688 (command-line auditing), not
+Sysmon 13.
+
+- **Detection:** rule **100107** (level 12, T1053.005) — 4698 by a user account (machine
+  accounts `*$` excluded, so the Group Policy client tasks a workstation registers at boot
+  do not alert). Rule **100108** (level 10, T1547.001) — `reg.exe` runs an `add` to a
+  `...\CurrentVersion\Run` key. Sigma: `sigma/100107_scheduled_task_persistence.yml`,
+  `sigma/100108_runkey_persistence.yml`; coverage rows done; 2-hour baseline pending.
+
+## Scenario 8 — LSASS memory access / credential dump (T1003.001)
+
+- **Goal:** read LSASS process memory (where Windows holds credential material) — the
+  classic credential-dump step.
+- **Target / where run:** WS01, in an elevated prompt as `adm.it`.
+- **Command (WS01):** `rundll32 C:\Windows\System32\comsvcs.dll, MiniDump <lsass_pid> <file> full`.
+- **Expected evidence (WS01):** Sysmon event 10 (ProcessAccess) targeting lsass.exe with an
+  access mask that includes PROCESS_VM_READ.
+- **Wazuh query:** Sysmon event 10 where targetImage is lsass.exe.
+
+| Field | Value |
+|---|---|
+| Time started | 2026-12-24 (attack ~11:5x UTC; validation 12:42 UTC) |
+| Time ended | 2026-12-24 12:42 UTC |
+| Evidence | `docs/evidence/L4/s8-lsass-access-query.json` |
+
+**Result + findings (both defensive wins):** (a) Microsoft Defender (ASR) blocked the
+rundll32/comsvcs dump **before** the handle opened, so no Sysmon event 10 was produced at
+all; (b) LSASS runs as a Protected Process with a **UEFI lock** (`RunAsPPL` and
+`RunAsPPLBoot` = `0x2`), so even an elevated Task Manager dump of lsass was denied. The
+attack cannot touch LSASS memory to make telemetry — strong defense-in-depth.
+
+Because the real attack makes no event — and `wazuh-logtest` cannot reproduce the
+`windows_eventchannel` decoder that Windows rules need — rule 100109's logic was validated
+**live** with a target-swapped clone: a temporary rule 100199 (identical to 100109 but
+targeting `notepad.exe`) fired twice on a real Sysmon event 10 from a comsvcs dump of
+notepad (masks `0x1fffff` and `0x1410`, both include VM_READ). The temp rule, the Sysmon
+notepad entry and the dump files were all reverted.
+
+- **Detection:** rule **100109** (level 12, T1003.001) — Sysmon event 10 where the target
+  is lsass.exe and the granted access includes PROCESS_VM_READ (the 0x10 bit), excluding
+  Defender's MsMpEng. First version over-fired on benign svchost query access (mask 0x1000);
+  fixed to a positive VM_READ match, which is baseline-clean. Sigma:
+  `sigma/100109_lsass_memory_access.yml`; coverage row done; 2-hour baseline pending.
